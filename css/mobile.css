@@ -1,0 +1,107 @@
+/* Phone layout (below Bootstrap's md breakpoint). Everything in this file sits
+   inside the media query, so the tablet/desktop layout (768px and up) stays
+   exactly as it was. Loaded after del_stats.css by index.html only
+   (scorer-race has its own layout). */
+
+@media (max-width: 767.98px) {
+    /* the 40px top padding is meant for a desktop window, not a phone */
+    body {
+        padding-top: 12px;
+    }
+
+    /* ---- tables ----
+       .table-responsive-md already makes every stats table its own horizontal
+       scroll container below 768px. Capping its height turns it into a
+       two-way scroller, which is what lets the header row stick: a sticky
+       element sticks to its nearest scrolling ancestor, and that is the table
+       itself, not the page. Short tables never reach the cap. */
+    .table-responsive-md {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .table-responsive-md > thead th,
+    .table-responsive-md > thead td {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        /* thead-light's colour, so scrolled rows don't shine through */
+        background-color: #e9ecef;
+        /* collapsed borders scroll away with their cells; draw the bottom
+           edge as a shadow instead so the header stays visibly separated */
+        box-shadow: inset 0 -1px 0 #dee2e6;
+    }
+
+    .table-sm th,
+    .table-sm td {
+        padding: 0.2rem 0.25rem;
+    }
+
+    /* ---- sticky leading columns (opt-in per table) ----
+       .sticky-cols-1: the first column stays put (e.g. a date or name)
+       .sticky-cols-2: rank + name stay put; the rank column gets a fixed
+                       width so the name column knows where to stick */
+    .sticky-cols-1 > * > tr > :first-child,
+    .sticky-cols-2 > * > tr > :nth-child(-n + 2) {
+        position: sticky;
+        z-index: 1;
+        box-shadow: inset -1px 0 0 #dee2e6;
+    }
+
+    .sticky-cols-1 > * > tr > :first-child,
+    .sticky-cols-2 > * > tr > :first-child {
+        left: 0;
+    }
+
+    .sticky-cols-2 > * > tr > :first-child {
+        width: 2.25rem;
+        min-width: 2.25rem;
+        max-width: 2.25rem;
+        box-shadow: none;
+    }
+
+    .sticky-cols-2 > * > tr > :nth-child(2) {
+        left: 2.25rem;
+    }
+
+    /* the top-left corner cells stick both ways and must cover everything */
+    .sticky-cols-1 > thead > tr > :first-child,
+    .sticky-cols-2 > thead > tr > :nth-child(-n + 2) {
+        z-index: 3;
+    }
+
+    /* Sticky body cells need an opaque background, or the scrolled columns
+       show through them. Bootstrap paints stripes and hover on the <tr> with
+       a translucent colour, so mimic those on the cell. :where() keeps these
+       rules at zero specificity, so a row's own colour class (.table-info,
+       .table-warning, ...) still wins over them. */
+    :where(.sticky-cols-1 > tbody > tr > :first-child),
+    :where(.sticky-cols-2 > tbody > tr > :nth-child(-n + 2)) {
+        background-color: #fff;
+    }
+
+    :where(.table-striped.sticky-cols-1 > tbody > tr:nth-of-type(odd) > :first-child),
+    :where(.table-striped.sticky-cols-2 > tbody > tr:nth-of-type(odd) > :nth-child(-n + 2)) {
+        background-color: #f2f2f2;
+    }
+
+    /* ---- filter rows ---- */
+
+    /* input-group prefixes ("Saison:", "Team:" ...) get one common width, so
+       the stacked controls below them line up */
+    .input-group > .input-group-prepend {
+        flex: 0 0 7.5rem;
+    }
+
+    .input-group > .input-group-prepend > .input-group-text {
+        width: 100%;
+        white-space: normal;
+        text-align: left;
+    }
+
+    /* collapsible secondary filters (directive collapsibleFilters in
+       js/del_stats.js): closed by default on a phone, always open above */
+    .collapsible-filters:not(.open) {
+        display: none !important;
+    }
+}

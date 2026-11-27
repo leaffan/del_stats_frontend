@@ -1052,6 +1052,66 @@ app.directive('playerInformation', [
 // hides an image's parent element if the image fails to load (e.g. a player
 // portrait that doesn't exist for the given season), instead of showing a
 // broken-image icon
+// Phone layout: collapses a block of secondary filters behind a "Filter"
+// button (below 768px; css/mobile.css keeps the block always open above).
+//
+//   <div class="form-row" collapsible-filters="filtersActive()"> ... </div>
+//
+// The attribute's expression is evaluated on the page's own scope and, when
+// truthy, highlights the button as "Filter (aktiv)", so a collapsed block
+// still tells why the table shows fewer rows. The directive creates no scope
+// of its own for the filters: their ng-model bindings stay exactly where they
+// were. Only the inserted button gets a small isolated scope.
+app.directive('collapsibleFilters', [
+    '$compile',
+    function ($compile) {
+        let counter = 0;
+        return {
+            restrict: 'A',
+            link: function (scope, element, attrs) {
+                let id = element.attr('id') || 'collapsible-filters-' + ++counter;
+                element.attr('id', id);
+                element.addClass('collapsible-filters');
+
+                let buttonScope = scope.$new(true);
+                buttonScope.open = false;
+                buttonScope.active = false;
+                buttonScope.toggle = function () {
+                    buttonScope.open = !buttonScope.open;
+                    element.toggleClass('open', buttonScope.open);
+                };
+
+                let button = $compile(
+                    '<div class="d-md-none mb-2">' +
+                        '<button type="button" class="btn btn-sm" aria-controls="' +
+                        id +
+                        '" ng-attr-aria-expanded="{{ open }}"' +
+                        " ng-class=\"active ? 'btn-primary' : 'btn-outline-secondary'\"" +
+                        ' ng-click="toggle()">' +
+                        '<i class="fas" ng-class="open ? \'fa-chevron-down\' : \'fa-chevron-right\'"></i>' +
+                        ' Filter<span ng-if="active"> (aktiv)</span>' +
+                        '</button>' +
+                        '</div>',
+                )(buttonScope);
+                element.before(button);
+
+                if (attrs.collapsibleFilters) {
+                    scope.$watch(attrs.collapsibleFilters, function (value) {
+                        buttonScope.active = !!value;
+                    });
+                }
+
+                // the button lives outside the element, so it is not removed
+                // with it (e.g. when an ng-if around the filters turns false)
+                element.on('$destroy', function () {
+                    button.remove();
+                    buttonScope.$destroy();
+                });
+            },
+        };
+    },
+]);
+
 app.directive('hideParentOnError', function () {
     return {
         restrict: 'A',

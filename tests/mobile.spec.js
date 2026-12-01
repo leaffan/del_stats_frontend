@@ -24,7 +24,7 @@ const PAGES = [
         name: 'Spielerstatistiken',
         route: 'del_stats/2025',
         probe: hasAggregatedPlayerStats,
-        done: false,
+        done: true,
     },
     {
         name: 'Teamstatistiken',

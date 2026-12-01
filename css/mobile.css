@@ -37,6 +37,14 @@
         padding: 0.2rem 0.25rem;
     }
 
+    /* the table scrolls sideways anyway, so every row stays on one line:
+       long names, "12.3 %", "3:2 vs. KEV (VL)" never wrap. A table whose
+       cells hold running text can opt out with .table-wrap-cells. */
+    .table-responsive-md:not(.table-wrap-cells) > * > tr > th,
+    .table-responsive-md:not(.table-wrap-cells) > * > tr > td {
+        white-space: nowrap;
+    }
+
     /* ---- sticky leading columns (opt-in per table) ----
        .sticky-cols-1: the first column stays put (e.g. a date or name)
        .sticky-cols-2: rank + name stay put; the rank column gets a fixed
@@ -87,21 +95,24 @@
 
     /* ---- filter rows ---- */
 
-    /* input-group prefixes ("Saison:", "Team:" ...) get one common width, so
-       the stacked controls below them line up */
-    .input-group > .input-group-prepend {
-        flex: 0 0 7.5rem;
+    /* controls stack below each other (col-12 / col-sm-6): give them the
+       vertical gap the desktop gets from sitting side by side */
+    .form-row > [class*='col-'] {
+        margin-bottom: 0.25rem;
     }
 
+    /* long prefix labels ("Mindestens absolvierte Spiele:") may wrap instead
+       of squeezing the control next to them to nothing */
     .input-group > .input-group-prepend > .input-group-text {
-        width: 100%;
         white-space: normal;
-        text-align: left;
     }
 
-    /* collapsible secondary filters (directive collapsibleFilters in
-       js/del_stats.js): closed by default on a phone, always open above */
-    .collapsible-filters:not(.open) {
+    /* collapsible filters (directive collapsibleFilters in js/del_stats.js):
+       while closed, only .filter-primary controls and the toggle button stay;
+       rows without a primary control disappear as a whole */
+    .collapsible-filters:not(.open)
+        > :not(:has(.filter-primary)):not(.filter-primary):not(.collapsible-filters-toggle),
+    .collapsible-filters:not(.open) > :has(.filter-primary) > :not(.filter-primary) {
         display: none !important;
     }
 }

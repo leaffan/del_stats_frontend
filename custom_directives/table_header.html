@@ -8,7 +8,9 @@
                 <span data-ng-show="ctrl.sortConfig['sortKey'] == col.data_key && ctrl.sortConfig['sortDescending']" class="fa fa-caret-down"></span>
                 <span data-ng-show="ctrl.sortConfig['sortKey'] == col.data_key && !ctrl.sortConfig['sortDescending']" class="fa fa-caret-up"></span>
             </a>
-            <span data-ng-if="col['sortable'] == false">{{col.col_header}}</span>
+            <span data-ng-if="col['sortable'] == false && col.data_key != 'rank'">{{col.col_header}}</span>
+            <!-- "Rang" is wider than its numbers; phones show "#" instead -->
+            <span data-ng-if="col['sortable'] == false && col.data_key == 'rank'"><span class="d-none d-md-inline">{{col.col_header}}</span><span class="d-md-none">#</span></span>
         </th>
     </tr>
 </thead>

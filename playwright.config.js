@@ -20,6 +20,20 @@ module.exports = defineConfig({
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
+            testIgnore: '**/mobile.spec.js',
+        },
+        {
+            // phone-sized Chromium (iPhone 12-14 viewport), only for the
+            // mobile layout guard; the full suite stays on the desktop project
+            name: 'mobile',
+            use: {
+                ...devices['Desktop Chrome'],
+                viewport: { width: 390, height: 844 },
+                deviceScaleFactor: 3,
+                isMobile: true,
+                hasTouch: true,
+            },
+            testMatch: '**/mobile.spec.js',
         },
     ],
 

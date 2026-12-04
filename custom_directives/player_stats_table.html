@@ -1,4 +1,4 @@
-<table class="table table-responsive-md table-striped table-bordered table-hover table-sm small shadow">
+<table class="table table-responsive-md table-striped table-bordered table-hover table-sm small shadow sticky-cols-2">
     <thead table-header stats-cols="statsCols" ctrl="ctrl"></thead>
     <tbody>
         <tr 
@@ -41,15 +41,15 @@
             </span>
 
             <span data-ng-if="col.data_key == 'last_name' && !['streaks', 'slumps', 'goalie_streaks'].includes(ctrl.tableSelect)">
-                <a data-ng-if="stat.single_team === undefined || stat.single_team" href="#!/player_profile/{{ctrl.season}}/{{stat.team}}/{{stat.player_id}}">{{ stat.full_name }}</a>
-                <span data-ng-if="stat.hasOwnProperty('single_team') && !stat.single_team">{{ stat.full_name }}</span>
+                <a data-ng-if="stat.single_team === undefined || stat.single_team" href="#!/player_profile/{{ctrl.season}}/{{stat.team}}/{{stat.player_id}}"><span class="d-none d-md-inline">{{ stat.full_name }}</span><span class="d-md-none">{{ svc.shortenName(stat.full_name, stat.last_name) }}</span></a>
+                <span data-ng-if="stat.hasOwnProperty('single_team') && !stat.single_team"><span class="d-none d-md-inline">{{ stat.full_name }}</span><span class="d-md-none">{{ svc.shortenName(stat.full_name, stat.last_name) }}</span></span>
             </span>
 
             <!-- special display of player names for streaks and slumps -->
             <span data-ng-if="col.data_key == 'last_name' && ['streaks', 'slumps', 'goalie_streaks'].includes(ctrl.tableSelect)">
-                <a data-ng-if="!stat.sub_streaks" href="#!/player_profile/{{ctrl.season}}/{{stat.display_team}}/{{stat.player_id}}">{{ stat.full_name }}</a>
+                <a data-ng-if="!stat.sub_streaks" href="#!/player_profile/{{ctrl.season}}/{{stat.display_team}}/{{stat.player_id}}"><span class="d-none d-md-inline">{{ stat.full_name }}</span><span class="d-md-none">{{ svc.shortenName(stat.full_name, stat.last_name) }}</span></a>
                 <span data-ng-if="stat.sub_streaks">
-                    {{ stat.full_name }}
+                    <span class="d-none d-md-inline">{{ stat.full_name }}</span><span class="d-md-none">{{ svc.shortenName(stat.full_name, stat.last_name) }}</span>
                     (<span data-ng-repeat="sub in stat.sub_streaks">
                         <a href="#!/player_profile/{{sub[1]}}/{{sub[0]}}/{{stat.player_id}}">{{sub[1].toString().substr(-2) + '/' + (sub[1] + 1).toString().substr(-2)}}</a>{{$last ? '' : ' | '}}
                     </span>)
@@ -109,9 +109,16 @@
                 {{ stat.height }} cm
             </span>
 
-            <span data-ng-if="!(['rank', 'last_name', 'team', 'game_id', 'type', 'multi_season', 'next_goal_timestamp', 'last_goal_timestamp', 'shoots', 'total_so', 'iso_country', 'date_of_birth', 'weight', 'height'].includes(col.data_key))">
+            <span data-ng-if="!(['rank', 'last_name', 'team', 'game_id', 'type', 'multi_season', 'next_goal_timestamp', 'last_goal_timestamp', 'shoots', 'total_so', 'iso_country', 'date_of_birth', 'weight', 'height'].includes(col.data_key)) && !(col.pctg && col.fixed > 1)">
                 {{ col.valid_to && ctrl.season > col.valid_to ? '-' : col.valid_from && ctrl.season < col.valid_from ? '-' : col.time ? (col.factor ? svc.formatTime(stat[col.data_key] * col.factor): svc.formatTime(stat[col.data_key])) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key] }}
                 {{ !col.pctg ? '' : stat[col.data_key] != undefined ? '%' : '-' }}
+            </span>
+
+            <!-- percentages with two decimals: phones show one, to save width -->
+            <span data-ng-if="!(['rank', 'last_name', 'team', 'game_id', 'type', 'multi_season', 'next_goal_timestamp', 'last_goal_timestamp', 'shoots', 'total_so', 'iso_country', 'date_of_birth', 'weight', 'height'].includes(col.data_key)) && col.pctg && col.fixed > 1">
+                <span data-ng-if="(col.valid_to && ctrl.season > col.valid_to) || (col.valid_from && ctrl.season < col.valid_from)">-</span>
+                <span data-ng-if="!((col.valid_to && ctrl.season > col.valid_to) || (col.valid_from && ctrl.season < col.valid_from))"><span class="d-none d-md-inline">{{ stat[col.data_key].toFixed(col.fixed) }}</span><span class="d-md-none">{{ stat[col.data_key].toFixed(1) }}</span></span>
+                {{ stat[col.data_key] != undefined ? '%' : '-' }}
             </span>
 
             </td>

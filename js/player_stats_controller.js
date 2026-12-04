@@ -51,6 +51,49 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
     $scope.gamesBackSelect = '';
     ctrl.limit = 100;
 
+    // Phone layout: the collapsed "Filter" button (collapsible-filters on the
+    // <form> in player_stats.html) shows "Filter (aktiv)" while this returns
+    // true, so a collapsed filter block still explains a shortened table.
+    // Table select, streak type and name search stay visible on the phone
+    // and are therefore not counted here.
+    $scope.filtersActive = function () {
+        // the round range defaults to the first and last round actually played
+        // (GameLogMetadata.deriveRoundSelection), so it moves with every new
+        // matchday; compare against those bounds, not against fixed keys
+        let rounds = $scope.roundsPlayed || [];
+        let roundsNarrowed =
+            rounds.length > 0 &&
+            ($scope.fromRoundSelect !== rounds[0].key ||
+                $scope.toRoundSelect !== rounds[rounds.length - 1].key);
+
+        // empty selects start out undefined and become '' when reset to
+        // "alle ...", hence plain truthiness; the games-played sliders share
+        // their model with a text field, so their value may arrive as number
+        // or string. Ice time is read from the seconds value the filter
+        // actually uses (minTimeOnIce): its slider has min="1" while the
+        // model starts at 0, so the browser clamps the slider - and with it
+        // the minutes model - to 1 on first render, without any filtering
+        return !!(
+            ctrl.playerStatusSelect ||
+            ctrl.positionFilter ||
+            ctrl.seasonTypeSelect !== 'RS' ||
+            $scope.teamSelect ||
+            $scope.countrySelect ||
+            $scope.homeAwaySelect ||
+            $scope.timespanSelect ||
+            $scope.minimumAge ||
+            $scope.maximumAge ||
+            roundsNarrowed ||
+            Number($scope.minGamesPlayed) !== 1 ||
+            $scope.minTimeOnIce > 0 ||
+            Number($scope.minGoalieGamesPlayed) !== 1 ||
+            $scope.minGoalieTimeOnIce > 0 ||
+            $scope.showOnlyLongestStreak ||
+            $scope.showOnlyCurrentStreak ||
+            !$scope.showStrictStreaks
+        );
+    };
+
     $window.onscroll = function () {
         let pos =
             (document.documentElement.scrollTop || document.body.scrollTop) +

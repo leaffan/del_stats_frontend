@@ -69,11 +69,15 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             statsToAggregate = ctrl.statsToAggregate['career_goalie_stats_to_aggregate'];
             statsToCalculate = ctrl.statsToCalculate['goalie_stats_to_calculate'];
             $scope.table_select = 'goalie_career_stats';
+            ctrl.opp_stats = CareerStatsOppUtils.GOALIE_STATS;
         } else {
             statsToAggregate = ctrl.statsToAggregate['career_skater_stats_to_aggregate'];
             statsToCalculate = ctrl.statsToCalculate['skater_stats_to_calculate'];
             $scope.table_select = 'skater_career_stats';
+            ctrl.opp_stats = CareerStatsOppUtils.SKATER_STATS;
         }
+        // opponents are available for the basic stats table only
+        $scope.opp_table = $scope.table_select;
         // getting all player's countries
         $scope.player_stats.countries = $scope.player_stats.country.split(', ');
 
@@ -116,26 +120,24 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
         // calculating current age
         $scope.current_age = svc.calculateAge($scope.player_stats.dob);
 
-        // loading player's stats per opponent (skaters only so far), teams are needed to sort them
-        if (!$scope.player_stats.position.startsWith('G')) {
-            cfgLoader
-                .teamsHistoric()
-                .then(function (teamsRes) {
-                    return $http
-                        .get('data/career_stats_opp/per_player/' + $scope.player_id + '.json')
-                        .then(function (res) {
-                            ctrl.opp_rows = res.data.seasons;
-                            $scope.all_opps = CareerStatsOppUtils.sortOpponents(
-                                ctrl.opp_rows.map((row) => row.opp),
-                                teamsRes.data,
-                            );
-                        });
-                })
-                .catch(function () {
-                    ctrl.opp_rows = [];
-                    $scope.all_opps = [];
-                });
-        }
+        // loading player's stats per opponent, teams are needed to sort them
+        cfgLoader
+            .teamsHistoric()
+            .then(function (teamsRes) {
+                return $http
+                    .get('data/career_stats_opp/per_player/' + $scope.player_id + '.json')
+                    .then(function (res) {
+                        ctrl.opp_rows = res.data.seasons;
+                        $scope.all_opps = CareerStatsOppUtils.sortOpponents(
+                            ctrl.opp_rows.map((row) => row.opp),
+                            teamsRes.data,
+                        );
+                    });
+            })
+            .catch(function () {
+                ctrl.opp_rows = [];
+                $scope.all_opps = [];
+            });
     });
 
     // combining regular seasons with more than one team to an additional season (with order 0),
@@ -185,7 +187,7 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             ctrl.career_seasons,
             ctrl.opp_rows,
             $scope.opp,
-            CareerStatsOppUtils.SKATER_STATS,
+            ctrl.opp_stats,
         );
         $scope.has_partial_seasons = ctrl.combinePartialSeasons(
             oppSeasons,
@@ -194,7 +196,7 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
         $scope.svc.calculateDerivedStatsForSeasons(oppSeasons, ctrl.statsToCalculateForPlayer);
         // providing tooltips for seasons with mismatches
         let labels = {};
-        ($scope.stats_cols ? $scope.stats_cols['skater_career_stats'] : []).forEach(
+        ($scope.stats_cols ? $scope.stats_cols[$scope.opp_table] : []).forEach(
             (col) => (labels[col.data_key] = col.col_header),
         );
         oppSeasons
@@ -209,9 +211,9 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
         $scope.seasons = oppSeasons;
     };
 
-    // opponents are available for basic skater stats only, resetting the selection otherwise
+    // opponents are available for the basic stats table only, resetting the selection otherwise
     $scope.$watch('table_select', function (table_select) {
-        if (table_select && table_select != 'skater_career_stats') {
+        if (table_select && table_select != $scope.opp_table) {
             $scope.opp = undefined;
         }
     });

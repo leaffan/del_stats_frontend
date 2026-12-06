@@ -57,7 +57,7 @@
                 </select>
             </div>
             <div class="input-group col-3 pl-0">
-                <select class="form-control" data-ng-model="opp" data-ng-options="opp as 'gegen ' + team_full_name_lookup[opp] for opp in all_opps" data-ng-disabled="!all_opps.length || table_select != 'skater_career_stats'" title="{{ table_select != 'skater_career_stats' ? 'Nur für Basisstatistiken von Feldspielern verfügbar' : '' }}">
+                <select class="form-control" data-ng-model="opp" data-ng-options="opp as 'gegen ' + team_full_name_lookup[opp] for opp in all_opps" data-ng-disabled="!all_opps.length || table_select != opp_table" title="{{ table_select != opp_table ? 'Nur für Basisstatistiken verfügbar' : '' }}">
                     <option data-ng-option value selected="selected">alle Gegner</option>
                 </select>
             </div>

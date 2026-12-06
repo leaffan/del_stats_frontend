@@ -5,6 +5,8 @@
 (function (root) {
     // counting stats of a skater's per-opponent row (same names as in the career stats)
     const SKATER_STATS = ['gp', 'g', 'a', 'pts', 'plus_minus', 'pim', 'ppg', 'shg', 'gwg', 'sog'];
+    // counting stats of a goalie's per-opponent row (same names as in the career stats)
+    const GOALIE_STATS = ['gp', 'w', 'l', 't', 'so', 'sl_so', 'sa', 'ga', 'toi'];
 
     // a team season is identified by season, season type and team
     function teamSeasonKey(row) {
@@ -96,6 +98,7 @@
 
     const api = {
         SKATER_STATS: SKATER_STATS,
+        GOALIE_STATS: GOALIE_STATS,
         teamSeasonKey: teamSeasonKey,
         sumByTeamSeason: sumByTeamSeason,
         findMismatches: findMismatches,

@@ -30,7 +30,7 @@
     }
 
     // comparing a team season's career sums with its sums over all opponents, returning a list of
-    // deviations [{stat, career, opp}]
+    // deviations [{stat, career, opp}], missing values (null or undefined) are gaps, not deviations
     function findMismatches(careerTotals, oppTotals, statsCategories) {
         if (!careerTotals || !oppTotals) {
             return [];
@@ -39,7 +39,7 @@
         statsCategories.forEach((statCategory) => {
             const careerValue = careerTotals[statCategory];
             const oppValue = oppTotals[statCategory];
-            if (careerValue !== null && oppValue !== null && careerValue !== oppValue) {
+            if (careerValue != null && oppValue != null && careerValue !== oppValue) {
                 mismatches.push({ stat: statCategory, career: careerValue, opp: oppValue });
             }
         });
@@ -65,9 +65,7 @@
                     order: careerRow ? careerRow.order : 1,
                     age: careerRow ? careerRow.age : null,
                 });
-                const mismatches = careerSums[key]
-                    ? findMismatches(careerSums[key], oppSums[key], stats)
-                    : [];
+                const mismatches = findMismatches(careerSums[key], oppSums[key], stats);
                 if (mismatches.length) {
                     season.mismatches = mismatches;
                 }

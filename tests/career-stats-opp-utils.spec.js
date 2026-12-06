@@ -60,6 +60,10 @@ test.describe('findMismatches', () => {
             ]),
         ).toEqual([]);
     });
+
+    test('a missing value is a gap as well', () => {
+        expect(findMismatches({ gp: 52 }, { gp: 52, sog: 3 }, ['gp', 'sog'])).toEqual([]);
+    });
 });
 
 test.describe('buildOpponentSeasons', () => {
@@ -91,6 +95,12 @@ test.describe('buildOpponentSeasons', () => {
         const career = [careerRow({ gp: 2 }), careerRow({ gp: 99 }, 0)];
         const rows = [oppRow('MAN', { gp: 2 })];
         const seasons = buildOpponentSeasons(career, rows, 'MAN', SKATER_STATS);
+        expect(seasons[0].mismatches).toBeUndefined();
+    });
+
+    test('rows without career row get no mismatches', () => {
+        const seasons = buildOpponentSeasons([], [oppRow('MAN', { gp: 1 })], 'MAN', SKATER_STATS);
+        expect(seasons[0]).toMatchObject({ order: 1, age: null });
         expect(seasons[0].mismatches).toBeUndefined();
     });
 });

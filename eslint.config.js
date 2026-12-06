@@ -53,6 +53,7 @@ module.exports = [
                 TimespanUtils: 'readonly',
                 StatCategorization: 'readonly',
                 CareerStatUtils: 'readonly',
+                CareerStatsOppUtils: 'readonly',
                 ShotFilters: 'readonly',
             },
         },

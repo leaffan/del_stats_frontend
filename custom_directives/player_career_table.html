@@ -11,7 +11,7 @@
                 class="w-{{ svc.pad(col.width, 2) }} text-{{ col.align ? col.align : 'right' }}"
             >
                 <span data-ng-if="col.data_key == 'season'">
-                    {{ svc.getSeasonIdentifier(season[col.data_key]) }}
+                    {{ svc.getSeasonIdentifier(season[col.data_key]) }}<sup data-ng-if="season.mismatches" title="{{ season.mismatch_title }}">#</sup>
                 </span>
 
                 <i data-ng-if="col.data_key == 'c' && season['c']" class="fas fa-trophy" aria-hidden="true"></i>
@@ -39,8 +39,8 @@
 
 
                 <span data-ng-if="!(['gaa', 'gpg', 'apg', 'ptspg', 'sh_pctg', 'season', 'c', 'team', 'season_type', 'total_so'].includes(col.data_key))">
-                    {{ col.valid_from && season.season < col.valid_from ? '-' : col.time ? svc.formatTime(season[col.data_key]) : col.fixed ? season[col.data_key].toFixed(col.fixed) : season[col.data_key] }}
-                    {{ col.valid_from && season.season < col.valid_from ? '' : col.pctg ? (season[col.base_value] > 0 ? ' %' : '-') : '' }}
+                    {{ col.valid_from && season.season < col.valid_from || season[col.data_key] === null ? '-' : col.time ? svc.formatTime(season[col.data_key]) : col.fixed ? season[col.data_key].toFixed(col.fixed) : season[col.data_key] }}
+                    {{ col.valid_from && season.season < col.valid_from || season[col.data_key] === null ? '' : col.pctg ? (season[col.base_value] > 0 ? ' %' : '-') : '' }}
                 </span>
             </td>
         </tr>

@@ -84,9 +84,9 @@ body { background: #fff; color: #212529; padding-left: 0; padding-right: 0; }
   <div class="alert alert-info shadow-sm mb-3" style="background-color: var(--main-bg); border-color: transparent;">
     <h1 class="h3 mb-2">Der ewige Punkte-Rekord</h1>
     <p class="mb-0">
-      Patrick Reimer führt die ewige DEL-Punkteliste (Hauptrunde und Playoffs)
-      seit November 2021 an. Daniel Pietta holt auf. Die Grafik zeigt, wie sich die
-      diese Liste seit der ersten DEL-Saison 1994/95 immer wieder verändert hat.
+      Patrick Reimer führte die ewige DEL-Punkteliste (Hauptrunde und Playoffs) seit November 2021 an. Am 4. Dezember
+      2026 überholte Daniel Pietta ihn und setzte sich an die Spitze. Die Grafik zeigt, wie sich die Rangfolge der zehn
+      besten Scorer seit der ersten DEL-Saison 1994/95 immer wieder verändert hat.
     </p>
   </div>
 
@@ -94,8 +94,8 @@ body { background: #fff; color: #212529; padding-left: 0; padding-right: 0; }
     <div class="col-6 mb-3">
       <div class="card shadow-sm h-100">
         <div class="card-body">
-          <div class="small text-muted">Aktueller Rekordhalter</div>
-          <div class="display-4 font-weight-bold hero-num" style="color:var(--reimer)" id="hero-reimer-pts">859</div>
+          <div class="small text-muted">Letzer Rekordhalter</div>
+          <div class="display-4 font-weight-bold hero-num" style="color:var(--reimer)" id="hero-reimer-pts"></div>
           <div class="small" id="hero-reimer-name">Patrick Reimer</div>
         </div>
       </div>
@@ -103,14 +103,14 @@ body { background: #fff; color: #212529; padding-left: 0; padding-right: 0; }
     <div class="col-6 mb-3">
       <div class="card shadow-sm h-100">
         <div class="card-body">
-          <div class="small text-muted">Herausforderer</div>
-          <div class="display-4 font-weight-bold hero-num" style="color:var(--pietta)" id="hero-pietta-pts">845</div>
+          <div class="small text-muted">Aktueller Rekordhalter</div>
+          <div class="display-4 font-weight-bold hero-num" style="color:var(--pietta)" id="hero-pietta-pts"></div>
           <div class="small" id="hero-pietta-name">Daniel Pietta</div>
         </div>
       </div>
     </div>
   </div>
-  <div class="alert alert-light border text-center small" id="hero-gap">Rückstand: <b>14 Punkte</b></div>
+  <div class="alert alert-light border text-center small" id="hero-gap"></div>
 
   <div class="card shadow-sm mb-4">
     <div class="card-body">
@@ -297,7 +297,7 @@ body { background: #fff; color: #212529; padding-left: 0; padding-right: 0; }
         gap > 0
           ? `Noch <b>${gap} ${gap === 1 ? "Punkt" : "Punkte"}</b> bis zum Rekord`
           : gap < 0
-          ? `Daniel Pietta führt bereits mit <b>${-gap} ${-gap === 1 ? "Punkt" : "Punkte"}</b> Vorsprung`
+          ? `Daniel Pietta führt inzwischen mit <b>${-gap} ${-gap === 1 ? "Punkt" : "Punkte"}</b>.`
           : `Gleichstand`;
     }
     document.getElementById("footer").textContent =

@@ -11,7 +11,7 @@
                 class="w-{{ svc.pad(col.width, 2) }} text-{{ col.align ? col.align : 'right' }}"
             >
                 <span data-ng-if="col.data_key == 'season'">
-                    {{ svc.getSeasonIdentifier(season[col.data_key]) }}<sup data-ng-if="season.mismatches" title="{{ season.mismatch_title }}">#</sup>
+                    {{ svc.getSeasonIdentifier(season[col.data_key]) }}<sup data-ng-if="season.mismatches" title="{{ season.mismatch_title }}" aria-label="{{ season.mismatch_title }}">#</sup>
                 </span>
 
                 <i data-ng-if="col.data_key == 'c' && season['c']" class="fas fa-trophy" aria-hidden="true"></i>

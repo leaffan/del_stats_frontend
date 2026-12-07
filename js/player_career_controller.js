@@ -160,6 +160,12 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
                     new Set(single_season_data.map((season) => season.team)),
                 ).join(', ');
                 statsToAggregate.forEach((attr) => {
+                    // a missing value (null or undefined) in any partial season is a gap
+                    // and makes the combined value null instead of being summed up
+                    if (single_season_data.some((season) => season[attr] == null)) {
+                        combined_season[attr] = null;
+                        return;
+                    }
                     combined_season[attr] = single_season_data.reduce((attr_sum, season) => {
                         return attr_sum + season[attr];
                     }, 0);

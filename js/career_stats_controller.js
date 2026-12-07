@@ -15,6 +15,8 @@ app.controller('careerStatsController', [
         ctrl.display_games_with_other_teams = false;
         ctrl.display_single_seasons = false;
         ctrl.limit = 100;
+        // rows of the per-opponent files loaded so far, grouped by player id (by opponent)
+        ctrl.opp_rows_by_player = {};
 
         $window.onscroll = function () {
             let pos =
@@ -136,29 +138,83 @@ app.controller('careerStatsController', [
                 'show_only_active',
                 'ctrl.display_games_with_other_teams',
                 'ctrl.display_single_seasons',
+                'opp',
             ],
-            function (new_values, old_values) {
-                // if (old_values != new_values)
-                //     console.log(old_values, "=>", new_values, old_values === new_values);
-                // setting sort criteria according to selected table type
-                if (ctrl.tableSortCriteria) {
-                    let sortKey = ctrl.tableSortCriteria[$scope.table_type];
-                    ctrl.sortConfig = {
-                        sortKey: sortKey,
-                        sortCriteria: ctrl.sortCriteria[sortKey] || sortKey,
-                        sortDescending: true,
-                    };
+            function () {
+                // loading stats against the selected opponent first, if not loaded yet
+                if ($scope.opp && !ctrl.opp_rows_by_player[$scope.opp]) {
+                    ctrl.loadOpponent($scope.opp);
+                    return;
                 }
-                // filtering player career stats
-                if (ctrl.display_single_seasons) {
-                    $scope.filtered_season_player_stats = $scope.filterSingleSeasons();
-                } else {
-                    $scope.filtered_season_player_stats = $scope.filterCareerStats();
-                }
-                // re-setting limit of displayed rows
-                ctrl.limit = 100;
+                ctrl.updateStats();
             },
         );
+
+        // opponents are available for the basic stats tables only, resetting the selection otherwise
+        $scope.$watch('table_type', function (table_type) {
+            if (!ctrl.isOppTable(table_type)) {
+                $scope.opp = undefined;
+            }
+        });
+
+        ctrl.isOppTable = function (table_type) {
+            return ['skater_career_stats', 'goalie_career_stats'].includes(table_type);
+        };
+
+        // loading the per-opponent file of the specified opponent (on demand only), re-filtering afterwards
+        ctrl.loadOpponent = function (opp) {
+            if (ctrl.opp_loading == opp) return;
+            ctrl.opp_loading = opp;
+            $http
+                .get('data/career_stats_opp/per_opp/' + opp + '.json')
+                .then(function (res) {
+                    ctrl.opp_rows_by_player[opp] = CareerStatsOppUtils.groupOpponentRowsByPlayer(
+                        res.data,
+                        $scope.player_stats || [],
+                    );
+                })
+                .catch(function () {
+                    ctrl.opp_rows_by_player[opp] = {};
+                })
+                .finally(function () {
+                    ctrl.opp_loading = null;
+                    ctrl.updateStats();
+                });
+        };
+
+        // retrieving the seasons of the specified player: from the career stats or against the selected opponent
+        $scope.getPlayerSeasons = function (player) {
+            if ($scope.opp) {
+                let player_id = String($scope.preparePlayer(player).player_id);
+                return (ctrl.opp_rows_by_player[$scope.opp] || {})[player_id] || [];
+            }
+            return $scope.player_stats
+                .filter(
+                    (career) => career['id'] == player['g_id'] || career['id'] == player['c_id'],
+                )
+                .map((career) => career['seasons'])
+                .flat();
+        };
+
+        ctrl.updateStats = function () {
+            // setting sort criteria according to selected table type
+            if (ctrl.tableSortCriteria) {
+                let sortKey = ctrl.tableSortCriteria[$scope.table_type];
+                ctrl.sortConfig = {
+                    sortKey: sortKey,
+                    sortCriteria: ctrl.sortCriteria[sortKey] || sortKey,
+                    sortDescending: true,
+                };
+            }
+            // filtering player career stats
+            if (ctrl.display_single_seasons) {
+                $scope.filtered_season_player_stats = $scope.filterSingleSeasons();
+            } else {
+                $scope.filtered_season_player_stats = $scope.filterCareerStats();
+            }
+            // re-setting limit of displayed rows
+            ctrl.limit = 100;
+        };
 
         // identifies whether specified player is of interest according to defined filters
         $scope.filterPlayer = function (player) {
@@ -245,13 +301,7 @@ app.controller('careerStatsController', [
             });
             let filtered_season_stats = [];
             players_of_interest.forEach((player) => {
-                let player_seasons = $scope.player_stats
-                    .filter(
-                        (career) =>
-                            career['id'] == player['g_id'] || career['id'] == player['c_id'],
-                    )
-                    .map((career) => career['seasons'])
-                    .flat();
+                let player_seasons = $scope.getPlayerSeasons(player);
                 let player_teams = new Set(
                     player_seasons.map((player_season) => player_season.team),
                 );
@@ -346,13 +396,7 @@ app.controller('careerStatsController', [
             });
 
             players_of_interest.forEach((player) => {
-                let player_seasons = $scope.player_stats
-                    .filter(
-                        (career) =>
-                            career['id'] == player['g_id'] || career['id'] == player['c_id'],
-                    )
-                    .map((career) => career['seasons'])
-                    .flat();
+                let player_seasons = $scope.getPlayerSeasons(player);
                 let player_teams = new Set(
                     player_seasons.map((player_season) => player_season.team),
                 );

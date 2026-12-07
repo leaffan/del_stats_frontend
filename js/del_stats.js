@@ -589,9 +589,13 @@ app.factory('svc', function ($rootScope) {
                             statLine[calcCfg.minuend] - statLine[calcCfg.subtrahend];
                         break;
                     case 'percentage':
+                        // a base value of null is a gap (e.g. shots on goal against single
+                        // opponents before 1998/99), its percentage is a gap as well
                         statLine[calcCfg.name] = this.calculatePercentage(
                             statLine[calcCfg.value],
                             statLine[calcCfg.base],
+                            1,
+                            statLine[calcCfg.base] === null,
                         );
                         break;
                     case 'filter':

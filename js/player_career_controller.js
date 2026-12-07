@@ -49,6 +49,10 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             (o, key) => Object.assign(o, { [key.abbr]: key.full_name }),
             {},
         );
+        $scope.team_location_lookup = $scope.teams.reduce(
+            (o, key) => Object.assign(o, { [key.abbr]: key.location }),
+            {},
+        );
     });
 
     // loading stats from external json file
@@ -65,11 +69,15 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             statsToAggregate = ctrl.statsToAggregate['career_goalie_stats_to_aggregate'];
             statsToCalculate = ctrl.statsToCalculate['goalie_stats_to_calculate'];
             $scope.table_select = 'goalie_career_stats';
+            ctrl.opp_stats = CareerStatsOppUtils.GOALIE_STATS;
         } else {
             statsToAggregate = ctrl.statsToAggregate['career_skater_stats_to_aggregate'];
             statsToCalculate = ctrl.statsToCalculate['skater_stats_to_calculate'];
             $scope.table_select = 'skater_career_stats';
+            ctrl.opp_stats = CareerStatsOppUtils.SKATER_STATS;
         }
+        // opponents are available for the basic stats table only
+        $scope.opp_table = $scope.table_select;
         // getting all player's countries
         $scope.player_stats.countries = $scope.player_stats.country.split(', ');
 
@@ -91,32 +99,15 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
         ctrl.to_season = ctrl.last_season;
 
         // combining regular seasons with more than one team
-        all_seasons.forEach((single_season) => {
-            let single_season_data = $scope.seasons.filter(
-                (season) => season.season_type == 'RS' && season.season == single_season,
-            );
-            if (single_season_data.length > 1) {
-                $scope.has_partial_seasons = true;
-                let combined_season = {};
-                combined_season['season'] = single_season;
-                combined_season['season_type'] = 'RS';
-                combined_season['order'] = 0;
-                combined_season['age'] = single_season_data[0]['age'];
-                combined_season['team'] = Array.from(
-                    new Set(single_season_data.map((season) => season.team)),
-                ).join(', ');
-                statsToAggregate.forEach((attr) => {
-                    combined_season[attr] = single_season_data.reduce((attr_sum, season) => {
-                        return attr_sum + season[attr];
-                    }, 0);
-                });
-                $scope.seasons.push(combined_season);
-                single_season_data.map((season) => (season.partial = true));
-            }
-        });
+        $scope.has_partial_seasons = ctrl.combinePartialSeasons($scope.seasons, statsToAggregate);
 
         // calculating all derived stats for all of player's seasons
         $scope.svc.calculateDerivedStatsForSeasons($scope.seasons, statsToCalculate);
+        // keeping career seasons to return to after an opponent was selected
+        ctrl.career_seasons = $scope.seasons;
+        ctrl.has_partial_career_seasons = $scope.has_partial_seasons;
+        ctrl.statsToAggregateForPlayer = statsToAggregate;
+        ctrl.statsToCalculateForPlayer = statsToCalculate;
 
         // retrieving (or identifying) first and last age of player's career
         let all_ages = new Set($scope.seasons.map((season) => season.age));
@@ -128,6 +119,109 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
         $scope.all_teams = [...all_teams];
         // calculating current age
         $scope.current_age = svc.calculateAge($scope.player_stats.dob);
+
+        // loading player's stats per opponent, teams are needed to sort them
+        cfgLoader
+            .teamsHistoric()
+            .then(function (teamsRes) {
+                return $http
+                    .get('data/career_stats_opp/per_player/' + $scope.player_id + '.json')
+                    .then(function (res) {
+                        ctrl.opp_rows = res.data.seasons;
+                        $scope.all_opps = CareerStatsOppUtils.sortOpponents(
+                            ctrl.opp_rows.map((row) => row.opp),
+                            teamsRes.data,
+                        );
+                    });
+            })
+            .catch(function () {
+                ctrl.opp_rows = [];
+                $scope.all_opps = [];
+            });
+    });
+
+    // combining regular seasons with more than one team to an additional season (with order 0),
+    // marking the single team seasons as partial, returning whether there were any
+    ctrl.combinePartialSeasons = function (seasons, statsToAggregate) {
+        let has_partial_seasons = false;
+        let all_seasons = new Set(seasons.map((season) => season.season));
+        all_seasons.forEach((single_season) => {
+            let single_season_data = seasons.filter(
+                (season) => season.season_type == 'RS' && season.season == single_season,
+            );
+            if (single_season_data.length > 1) {
+                has_partial_seasons = true;
+                let combined_season = {};
+                combined_season['season'] = single_season;
+                combined_season['season_type'] = 'RS';
+                combined_season['order'] = 0;
+                combined_season['age'] = single_season_data[0]['age'];
+                combined_season['team'] = Array.from(
+                    new Set(single_season_data.map((season) => season.team)),
+                ).join(', ');
+                statsToAggregate.forEach((attr) => {
+                    // a missing value (null or undefined) in any partial season is a gap
+                    // and makes the combined value null instead of being summed up
+                    if (single_season_data.some((season) => season[attr] == null)) {
+                        combined_season[attr] = null;
+                        return;
+                    }
+                    combined_season[attr] = single_season_data.reduce((attr_sum, season) => {
+                        return attr_sum + season[attr];
+                    }, 0);
+                });
+                // passing on mismatches of opponent seasons
+                let mismatches = single_season_data.flatMap((season) => season.mismatches || []);
+                if (mismatches.length) {
+                    combined_season['mismatches'] = mismatches;
+                }
+                seasons.push(combined_season);
+                single_season_data.map((season) => (season.partial = true));
+            }
+        });
+        return has_partial_seasons;
+    };
+
+    // selecting seasons to filter: career seasons or seasons against the selected opponent
+    ctrl.selectSeasons = function () {
+        if (!$scope.opp || !ctrl.opp_rows) {
+            $scope.seasons = ctrl.career_seasons;
+            $scope.has_partial_seasons = ctrl.has_partial_career_seasons;
+            return;
+        }
+        let oppSeasons = CareerStatsOppUtils.buildOpponentSeasons(
+            ctrl.career_seasons,
+            ctrl.opp_rows,
+            $scope.opp,
+            ctrl.opp_stats,
+        );
+        $scope.has_partial_seasons = ctrl.combinePartialSeasons(
+            oppSeasons,
+            ctrl.statsToAggregateForPlayer,
+        );
+        $scope.svc.calculateDerivedStatsForSeasons(oppSeasons, ctrl.statsToCalculateForPlayer);
+        // providing tooltips for seasons with mismatches
+        let labels = {};
+        ($scope.stats_cols ? $scope.stats_cols[$scope.opp_table] : []).forEach(
+            (col) => (labels[col.data_key] = col.col_header),
+        );
+        oppSeasons
+            .filter((season) => season.mismatches)
+            .forEach(
+                (season) =>
+                    (season.mismatch_title =
+                        'Summe gegen alle Gegner weicht von den Saisonwerten ab (' +
+                        CareerStatsOppUtils.describeMismatches(season.mismatches, labels) +
+                        ')'),
+            );
+        $scope.seasons = oppSeasons;
+    };
+
+    // opponents are available for the basic stats table only, resetting the selection otherwise
+    $scope.$watch('table_select', function (table_select) {
+        if (table_select && table_select != $scope.opp_table) {
+            $scope.opp = undefined;
+        }
     });
 
     // definining attributes to trigger re-filtering when changed in frontend
@@ -137,12 +231,14 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             'ctrl.to_season',
             'season_type',
             'team',
+            'opp',
             'from_age',
             'to_age',
             'table_select',
         ],
         function () {
             if ($scope.player_stats) {
+                ctrl.selectSeasons();
                 $scope.filtered_seasons = $scope.filterPlayerCareerStats();
             }
         },
@@ -165,6 +261,7 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
 
         // publishing data to controller
         ctrl.filtered_seasons_by_team = filteredSeasonsGroupedByTeamsAndSeasonTypes;
+        ctrl.has_mismatches = filtered_seasons.some((season) => season.mismatches);
         ctrl.number_of_championships = filtered_seasons
             .filter((season) => season.c == 1)
             .reduce((number_of_championships, season) => {

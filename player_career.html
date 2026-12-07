@@ -35,7 +35,7 @@
 
     <form>
         <div class="form-row mb-1">
-            <div class="input-group col-4">
+            <div class="input-group col-3">
                 <select class="form-control" data-ng-model="table_select">
                     <option data-ng-if="player_stats.position.startsWith('G')" data-ng-option value="goalie_career_stats">Basisstatistiken</option>
                     <option data-ng-if="!player_stats.position.startsWith('G')" data-ng-option value="skater_career_stats">Basisstatistiken</option>
@@ -44,16 +44,21 @@
                     <option data-ng-if="player_stats.position.startsWith('G') && player_stats.last_season > 2017" data-ng-option value="goalie_additional_stats">Goalie-Zusatzstatistiken (seit 2018/19)</option>
                 </select>
             </div>
-            <div class="input-group col-4 pl-0">
+            <div class="input-group col-3 pl-0">
                 <select class="form-control" data-ng-model="season_type">
                     <option data-ng-option value="ALL">Hauptrunde und Playoffs</option>
                     <option data-ng-option value="RS">Hauptrunde</option>
                     <option data-ng-option value="PO">Playoffs</option>
                 </select>
             </div>
-            <div class="input-group col-4 pl-0">
+            <div class="input-group col-3 pl-0">
                 <select class="form-control" data-ng-model="team" data-ng-options="team_full_name_lookup[team] for team in all_teams">
                     <option data-ng-option value selected="selected">alle Teams</option>
+                </select>
+            </div>
+            <div class="input-group col-3 pl-0">
+                <select class="form-control" data-ng-model="opp" data-ng-options="opp as 'gegen ' + team_full_name_lookup[opp] for opp in all_opps" data-ng-disabled="!all_opps.length || table_select != opp_table" title="{{ table_select != opp_table ? 'Nur für Basisstatistiken verfügbar' : '' }}">
+                    <option data-ng-option value selected="selected">alle Gegner</option>
                 </select>
             </div>
         </div>
@@ -108,5 +113,7 @@
     <player-career-table id="skater_additional_stats" pid="player_stats.c_id" stats-cols="stats_cols['skater_additional_stats']" filtered-seasons="filtered_seasons" ctrl="ctrl" season-type="season_type" data-ng-if="table_select == 'skater_additional_stats'"></player-career-table>
     <!-- goalie additional career stats -->
     <player-career-table id="goalie_additional_stats" pid="player_stats.c_id" stats-cols="stats_cols['goalie_additional_stats']" filtered-seasons="filtered_seasons" ctrl="ctrl" season-type="season_type" data-ng-if="table_select == 'goalie_additional_stats'"></player-career-table>
+
+    <p class="small" data-ng-if="opp && ctrl.has_mismatches"><b>Achtung:</b> Bei Spielzeiten, die mit <sup>#</sup> markiert sind, weicht die Summe der Werte gegen alle Gegner von den Saisonwerten ab, etwa weil für einzelne Spiele keine Aufstellungen vorliegen. Die Werte gegen {{ team_location_lookup[opp] }} sind dort möglicherweise unvollständig. Details zeigt der Tooltip an der Markierung.</p>
 
 </div>

@@ -96,6 +96,26 @@
             .join(', ');
     }
 
+    // grouping the skater and goalie rows of a per-opponent file (data/career_stats_opp/per_opp/<OPP>.json)
+    // by player id as used in the career stats ranking (current id, otherwise g<generic id>), each row
+    // with the age of the matching row of the player's career (careers: [{id, seasons}], id being the
+    // current id as number or the generic id as string)
+    function groupOpponentRowsByPlayer(oppFile, careers) {
+        const ages = {};
+        careers.forEach((career) => {
+            const playerId = typeof career.id === 'number' ? String(career.id) : 'g' + career.id;
+            career.seasons.forEach(
+                (season) => (ages[playerId + '|' + teamSeasonKey(season)] = season.age),
+            );
+        });
+        const rowsByPlayer = {};
+        (oppFile.skaters || []).concat(oppFile.goalies || []).forEach((row) => {
+            const season = Object.assign({}, row, { age: ages[row.id + '|' + teamSeasonKey(row)] });
+            (rowsByPlayer[row.id] = rowsByPlayer[row.id] || []).push(season);
+        });
+        return rowsByPlayer;
+    }
+
     const api = {
         SKATER_STATS: SKATER_STATS,
         GOALIE_STATS: GOALIE_STATS,
@@ -105,6 +125,7 @@
         buildOpponentSeasons: buildOpponentSeasons,
         sortOpponents: sortOpponents,
         describeMismatches: describeMismatches,
+        groupOpponentRowsByPlayer: groupOpponentRowsByPlayer,
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.CareerStatsOppUtils = api;

@@ -6,6 +6,7 @@ const {
     buildOpponentSeasons,
     sortOpponents,
     describeMismatches,
+    groupOpponentRowsByPlayer,
 } = require('../js/career_stats_opp_utils.js');
 
 function oppRow(opp, stats, season = 2020, team = 'KEC', seasonType = 'RS') {
@@ -137,5 +138,28 @@ test.describe('describeMismatches', () => {
             { gp: 'GP' },
         );
         expect(text).toBe('GP: 50 statt 52, plus_minus: 2 statt 1');
+    });
+});
+
+test.describe('groupOpponentRowsByPlayer', () => {
+    const careers = [
+        { id: 7, seasons: [{ season: 2020, season_type: 'RS', team: 'KEC', age: 25 }] },
+        { id: '9xy', seasons: [{ season: 2000, season_type: 'PO', team: 'MAN', age: 30 }] },
+    ];
+
+    test('groups skater and goalie rows by ranking player id and adds the career age', () => {
+        const oppFile = {
+            skaters: [{ id: '7', season: 2020, season_type: 'RS', team: 'KEC', gp: 2 }],
+            goalies: [{ id: 'g9xy', season: 2000, season_type: 'PO', team: 'MAN', gp: 1 }],
+        };
+        const rows = groupOpponentRowsByPlayer(oppFile, careers);
+        expect(Object.keys(rows).sort()).toEqual(['7', 'g9xy']);
+        expect(rows['7'][0]).toMatchObject({ season: 2020, gp: 2, age: 25 });
+        expect(rows['g9xy'][0]).toMatchObject({ season: 2000, gp: 1, age: 30 });
+    });
+
+    test('rows without matching career row get no age', () => {
+        const oppFile = { skaters: [{ id: '7', season: 2021, season_type: 'RS', team: 'KEC' }] };
+        expect(groupOpponentRowsByPlayer(oppFile, careers)['7'][0].age).toBeUndefined();
     });
 });

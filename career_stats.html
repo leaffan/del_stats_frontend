@@ -9,22 +9,6 @@
 
     <form>
         <div class="form-row mb-1">
-            <div class="input-group col-2">
-                <select class="form-control" data-ng-model="position">
-                    <option data-ng-option value selected="selected">alle Positionen</option>
-                    <option data-ng-option value="GK">Torhüter</option>
-                    <option data-ng-option value="DE">Verteidiger</option>
-                    <option data-ng-option value="FO">Stürmer</option>
-                </select>
-            </div>
-            <div class="input-group col-10 pl-0">
-                <div class="input-group-prepend w-5">
-                    <span class="input-group-text w-100 justify-content-center"><i class="fa fa-search"></i></span>
-                </div>
-                <input type="text" class="form-control" placeholder="Spieler filtern" data-ng-model="ctrl.nameFilter" />
-            </div>
-        </div>
-        <div class="form-row mb-1">
             <div class="input-group col-3">
                 <select class="form-control" data-ng-model="table_type">
                     <option value="skater_career_stats">Basisstatistiken</option>
@@ -33,7 +17,23 @@
                     <option data-ng-if="position != 'GK'" data-ng-option value="skater_additional_stats">Zusatzstatistiken (seit 2018/19)</option>
                 </select>
             </div>
-            <div class="input-group col-3 pl-0">
+            <div class="input-group col-2 pl-0">
+                <select class="form-control" data-ng-model="position">
+                    <option data-ng-option value selected="selected">alle Positionen</option>
+                    <option data-ng-option value="GK">Torhüter</option>
+                    <option data-ng-option value="DE">Verteidiger</option>
+                    <option data-ng-option value="FO">Stürmer</option>
+                </select>
+            </div>
+            <div class="input-group col-7 pl-0">
+                <div class="input-group-prepend w-5">
+                    <span class="input-group-text w-100 justify-content-center"><i class="fa fa-search"></i></span>
+                </div>
+                <input type="text" class="form-control" placeholder="Spieler filtern" data-ng-model="ctrl.nameFilter" />
+            </div>
+        </div>
+        <div class="form-row mb-1">
+            <div class="input-group col-3">
                 <select class="form-control" data-ng-model="season_type">
                     <option data-ng-option value="ALL">Hauptrunde und Playoffs</option>
                     <option data-ng-option value="RS">Hauptrunde</option>
@@ -43,6 +43,11 @@
             <div class="input-group col-3 pl-0">
                 <select class="form-control" data-ng-model="team" data-ng-options="team_full_name_lookup[team] for team in all_teams">
                     <option data-ng-option value selected="selected">alle Teams</option>
+                </select>
+            </div>
+            <div class="input-group col-3 pl-0">
+                <select class="form-control" data-ng-model="opp" data-ng-options="opp as 'gegen ' + team_full_name_lookup[opp] for opp in all_teams" data-ng-disabled="!ctrl.isOppTable(table_type)" title="{{ !ctrl.isOppTable(table_type) ? 'Nur für Basis- und Torhüterstatistiken verfügbar' : '' }}">
+                    <option data-ng-option value selected="selected">alle Gegner</option>
                 </select>
             </div>
             <div class="input-group col-3 pl-0">
@@ -124,6 +129,9 @@
         </div>
 
     </form>
+
+    <p class="small" data-ng-if="ctrl.opp_loading">Lade Statistiken gegen {{ team_full_name_lookup[ctrl.opp_loading] }} …</p>
+    <p class="small" data-ng-if="opp"><b>Hinweis:</b> Die Werte gegen {{ team_full_name_lookup[opp] }} stammen aus den Einzelspielen und können in einzelnen Spielzeiten unvollständig sein, etwa wenn für einzelne Spiele keine Aufstellungen vorliegen. Meisterschaften werden bei Auswahl eines Gegners nicht gezählt. Betroffene Spielzeiten sind auf der Karriereseite des jeweiligen Spielers mit <sup>#</sup> markiert.</p>
 
     <!-- basic skater career stats -->
     <career-stats-table data-ng-if="!ctrl.display_single_seasons && table_type == 'skater_career_stats'" id="skater_career_stats" stats-cols="stats_cols['skater_career_stats']" filtered-season-player-stats="filtered_season_player_stats" ctrl="ctrl"></career-stats-table>

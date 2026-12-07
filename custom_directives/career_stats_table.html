@@ -46,7 +46,7 @@
             <span data-ng-if="ctrl.display_single_seasons">
                 <span data-ng-if="!(['rank', 'last_name', 'teams_cnt', 'championships', 'country', 'season'].includes(col.data_key))">
                     {{ col.valid_from && stat.season < col.valid_from ? '-' : col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
-                    {{ col.valid_from && stat.season < col.valid_from ? '-' : col.pctg ? ' %' : ''}}
+                    {{ col.valid_from && stat.season < col.valid_from ? '' : col.pctg ? ' %' : ''}}
                 </span>
             </span>
 

@@ -486,12 +486,16 @@ app.factory('svc', function ($rootScope) {
                 moment().locale('de').month(month).format('MMMM'),
             );
         },
-        shortenName: function (full_name) {
+        // "Leon van der Linde" -> "L. van der Linde". Without last_name the
+        // last word counts as the surname (fine for coaches' "First Last");
+        // pass the separate last_name field wherever the data has one, so
+        // multi-word surnames survive.
+        shortenName: function (full_name, last_name) {
             if (!full_name) {
                 return '';
             }
             let names = full_name.split(' ');
-            return names[0][0] + '. ' + names.slice(-1)[0];
+            return names[0][0] + '. ' + (last_name || names.slice(-1)[0]);
         },
         calculateDifference: function (minuend, subtrahend) {
             return minuend - subtrahend;
@@ -1056,6 +1060,74 @@ app.directive('playerInformation', [
 // hides an image's parent element if the image fails to load (e.g. a player
 // portrait that doesn't exist for the given season), instead of showing a
 // broken-image icon
+// Phone layout: collapses a page's secondary filters behind a "Filter"
+// button (below 768px; css/mobile.css keeps everything open above).
+//
+//   <form collapsible-filters="filtersActive()">
+//       <div class="form-row">
+//           <div class="col-... filter-primary"> table select </div>
+//           <div class="col-..."> secondary filter </div>
+//       </div>
+//       <div class="form-row"> only secondary filters </div>
+//   </form>
+//
+// While collapsed, only the controls marked .filter-primary (what the page
+// shows: table, category, ...) stay visible; every other control, and every
+// row without a primary control, is hidden. That way the markup keeps its
+// desktop order. The button is appended at the end of the element.
+//
+// The attribute's expression is evaluated on the page's own scope and, when
+// truthy, highlights the button as "Filter (aktiv)", so a collapsed block
+// still tells why the table shows fewer rows. The directive creates no scope
+// of its own for the filters: their ng-model bindings stay exactly where they
+// were. Only the inserted button gets a small isolated scope.
+app.directive('collapsibleFilters', [
+    '$compile',
+    function ($compile) {
+        let counter = 0;
+        return {
+            restrict: 'A',
+            link: function (scope, element, attrs) {
+                let id = element.attr('id') || 'collapsible-filters-' + ++counter;
+                element.attr('id', id);
+                element.addClass('collapsible-filters');
+
+                let buttonScope = scope.$new(true);
+                buttonScope.open = false;
+                buttonScope.active = false;
+                buttonScope.toggle = function () {
+                    buttonScope.open = !buttonScope.open;
+                    element.toggleClass('open', buttonScope.open);
+                };
+
+                let button = $compile(
+                    '<div class="collapsible-filters-toggle d-md-none mb-2">' +
+                        '<button type="button" class="btn btn-sm" aria-controls="' +
+                        id +
+                        '" ng-attr-aria-expanded="{{ open }}"' +
+                        " ng-class=\"active ? 'btn-primary' : 'btn-outline-secondary'\"" +
+                        ' ng-click="toggle()">' +
+                        '<i class="fas" ng-class="open ? \'fa-chevron-down\' : \'fa-chevron-right\'"></i>' +
+                        ' Filter<span ng-if="active"> (aktiv)</span>' +
+                        '</button>' +
+                        '</div>',
+                )(buttonScope);
+                element.append(button);
+
+                if (attrs.collapsibleFilters) {
+                    scope.$watch(attrs.collapsibleFilters, function (value) {
+                        buttonScope.active = !!value;
+                    });
+                }
+
+                element.on('$destroy', function () {
+                    buttonScope.$destroy();
+                });
+            },
+        };
+    },
+]);
+
 app.directive('hideParentOnError', function () {
     return {
         restrict: 'A',

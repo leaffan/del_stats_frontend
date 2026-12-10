@@ -1078,6 +1078,7 @@ test.describe('DEL Stats Core Flows', () => {
                 options: ['last_game_player_ages_older_40', 'last_goal_player_ages_older_40'],
             },
             { label: 'Ironman-Serien', options: ['ir_streaks_full_seasons'] },
+            { label: 'Torhüter-Serien', options: ['goalie_win_streaks', 'goalie_loss_streaks'] },
         ]);
 
         // the season-type dropdown is a pointless single option for these

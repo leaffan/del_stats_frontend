@@ -102,6 +102,23 @@ caption {
     overflow-y: auto;
 }
 
+/* rows of player_trivia's goalie streaks, clicked to show the games of a streak */
+.clickable-row {
+    cursor: pointer;
+}
+
+/* the caret toggling a streak's games, a button for keyboard users, sized like the cell's text */
+.streak-toggle {
+    font-size: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
+    border: 0;
+}
+
+.streak-games > td {
+    padding-left: 2rem;
+}
+
 .rink-wrapper {
     width: 100%;
 }

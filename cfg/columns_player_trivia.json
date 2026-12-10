@@ -512,5 +512,63 @@
                 ]
             }
         }
+    },
+    "goalie_win_streaks": {
+        "label_de": "Torhüter: Siege in Folge",
+        "label_en": "Goalies: Consecutive Wins",
+        "group_label_de": "Torhüter-Serien",
+        "group_label_en": "Goalie Streaks",
+        "description_de": "Torhüter mit den längsten Serien aufeinanderfolgender Siege (Hauptrunde und Playoffs, über Saisons und Teams hinweg). Einsätze ohne Entscheidung unterbrechen eine Serie nicht. Ein Klick auf eine Zeile zeigt die Spiele der Serie.",
+        "description_en": "Goalies with the longest streaks of consecutive wins (regular season and playoffs, across seasons and teams). Appearances without a decision do not break a streak. Click a row to show the games of the streak.",
+        "data_folder": "data/goalie_streaks/",
+        "season_types": {
+            "overall": {
+                "label_de": "Hauptrunde und Playoffs",
+                "label_en": "Regular Season & Playoffs",
+                "data_file": "goalie_win_streaks.json",
+                "games_file": "goalie_win_streak_games.json",
+                "default_sort": ["-length", "start_date"],
+                "columns": [
+                    {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
+                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "20", "sortable": false},
+                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "8"},
+                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
+                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "15", "season_identifier": true},
+                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "5"},
+                    {"data_key": "so_games", "col_header": "PS", "expl_de": "Davon im Penaltyschießen entschiedene Spiele", "expl_en": "Thereof games decided in a shootout", "align": "right", "width": "5"}
+                ]
+            }
+        }
+    },
+    "goalie_loss_streaks": {
+        "label_de": "Torhüter: Niederlagen in Folge",
+        "label_en": "Goalies: Consecutive Losses",
+        "group_label_de": "Torhüter-Serien",
+        "group_label_en": "Goalie Streaks",
+        "description_de": "Torhüter mit den längsten Serien aufeinanderfolgender Niederlagen (Hauptrunde und Playoffs, über Saisons und Teams hinweg). Einsätze ohne Entscheidung unterbrechen eine Serie nicht. Ein Klick auf eine Zeile zeigt die Spiele der Serie.",
+        "description_en": "Goalies with the longest streaks of consecutive losses (regular season and playoffs, across seasons and teams). Appearances without a decision do not break a streak. Click a row to show the games of the streak.",
+        "data_folder": "data/goalie_streaks/",
+        "season_types": {
+            "overall": {
+                "label_de": "Hauptrunde und Playoffs",
+                "label_en": "Regular Season & Playoffs",
+                "data_file": "goalie_loss_streaks.json",
+                "games_file": "goalie_loss_streak_games.json",
+                "default_sort": ["-length", "start_date"],
+                "columns": [
+                    {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
+                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "20", "sortable": false},
+                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "8"},
+                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
+                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "15", "season_identifier": true},
+                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "5"},
+                    {"data_key": "so_games", "col_header": "PS", "expl_de": "Davon im Penaltyschießen entschiedene Spiele", "expl_en": "Thereof games decided in a shootout", "align": "right", "width": "5"}
+                ]
+            }
+        }
     }
 }

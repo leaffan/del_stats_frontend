@@ -775,6 +775,15 @@ app.factory('triviaPageBehavior', [
                 ctrl.last_season = ctrl.to_season = Math.max(...seasons);
             };
 
+            // the folder holding the current category's data files: the
+            // page's own one, unless the category names another (e.g.
+            // player_trivia's goalie streaks, which the backend keeps in
+            // data/goalie_streaks/ instead of data/historic_trivia/)
+            ctrl.currentDataFolder = function () {
+                let category = ctrl.currentCategory();
+                return (category && category.data_folder) || options.dataFolder;
+            };
+
             // loading the data file of the currently selected season type
             // (each season type of a category, e.g. "Heimspiele"/
             // "Auswärtsspiele", may point to its own file)
@@ -786,7 +795,7 @@ app.factory('triviaPageBehavior', [
                     ctrl.setSeasonBounds();
                     return;
                 }
-                $http.get(options.dataFolder + seasonType.data_file).then(function (res) {
+                $http.get(ctrl.currentDataFolder() + seasonType.data_file).then(function (res) {
                     // an optional per-page hook to derive extra fields a
                     // category needs (e.g. a numeric sort key computed from
                     // two date fields) that aren't worth precomputing and

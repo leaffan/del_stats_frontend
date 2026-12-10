@@ -107,6 +107,14 @@ caption {
     cursor: pointer;
 }
 
+/* the caret toggling a streak's games, a button for keyboard users, sized like the cell's text */
+.streak-toggle {
+    font-size: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
+    border: 0;
+}
+
 .streak-games > td {
     padding-left: 2rem;
 }

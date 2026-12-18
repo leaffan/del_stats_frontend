@@ -76,12 +76,15 @@ div.po-main-bg { background-color: rgb(255, 201, 202); }
 .w-22 { width: 22%;}
 .w-23 { width: 23%;}
 .w-24 { width: 24%;}
+.w-25 { width: 25%;}
 .w-26 { width: 26%;}
 .w-27 { width: 27%;}
 .w-28 { width: 28%;}
 .w-29 { width: 29%;}
 .w-30 { width: 30%;}
+.w-32 { width: 32%;}
 .w-37 { width: 37%;}
+.w-46 { width: 46%;}
 .w-60 { width: 60%;}
 
 @font-face {

@@ -1,7 +1,7 @@
 {
     "skater_career_stats": [
         {"data_key": "rank", "col_header": "Rang", "expl_de": null, "expl_en": null, "sortable": false, "width": 5, "align": "right"},
-        {"data_key": "last_name", "col_header": "Name", "expl_de": null, "expl_en": null, "width": 15, "align": "left"},
+        {"data_key": "last_name", "col_header": "Name", "expl_de": null, "expl_en": null, "width": 14, "align": "left"},
         {"data_key": "country", "col_header": "Cty", "expl_de": "Land/Länder", "expl_en": "Country/Countries", "width": 5, "align": "center"},
         {"data_key": "championships", "col_header": "C", "expl_de": null, "expl_en": null, "width": 4, "align": "center", "class": "fas fa-trophy"},
         {"data_key": "teams_cnt", "col_header": "Team", "expl_de": null, "expl_en": null, "width": 6, "align": "center"},
@@ -127,13 +127,13 @@
     ],
     "goalie_career_stats_per_season": [
         {"data_key": "rank", "col_header": "Rang", "expl_de": null, "expl_en": null, "sortable": false, "width": 3, "align": "right"},
-        {"data_key": "last_name", "col_header": "Name", "expl_de": null, "expl_en": null, "width": 17, "align": "left"},
+        {"data_key": "last_name", "col_header": "Name", "expl_de": null, "expl_en": null, "width": 18, "align": "left"},
         {"data_key": "country", "col_header": "Cty", "expl_de": "Land/Länder", "expl_en": "Country/Countries", "width": 5, "align": "center"},
         {"data_key": "season", "col_header": "Saison", "expl_de": "Saison", "expl_en": "Season", "width": 6, "align": "right"},
         {"data_key": "age", "col_header": "Alter", "expl_de": "Alter", "expl_en": "Age", "width": 5, "align": "right"},
         {"data_key": "teams_cnt", "col_header": "Team", "expl_de": null, "expl_en": null, "width": 6, "align": "center"},
         {"data_key": "gp", "col_header": "GP", "expl_de": "Spiele", "expl_en": "Games Played", "width": 4},
-        {"data_key": "toi", "col_header": "Min", "expl_de": "Eiszeit", "expl_en": "Time On Ice", "width": 7, "align": "right", "time": true},
+        {"data_key": "toi", "col_header": "Min", "expl_de": "Eiszeit", "expl_en": "Time On Ice", "width": 8, "align": "right", "time": true},
         {"data_key": "w", "col_header": "W", "expl_de": "Siege", "expl_en": "Wins", "width": 5, "align": "right"},
         {"data_key": "l", "col_header": "L", "expl_de": "Niederlagen", "expl_en": "Losses", "width": 5, "align": "right"},
         {"data_key": "sa", "col_header": "SA", "expl_de": "Abzuwehrende Torschüsse", "expl_en": "Shots Against", "width": 7, "align": "right"},

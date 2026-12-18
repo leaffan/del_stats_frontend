@@ -39,7 +39,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -57,7 +57,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "center",
-                        "width": "8",
+                        "width": "7",
                         "season_identifier": true
                     },
                     {
@@ -75,7 +75,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -84,7 +84,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -123,7 +123,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "16",
+                        "width": "17",
                         "sortable": false
                     },
                     {
@@ -132,7 +132,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -216,7 +216,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "16",
+                        "width": "17",
                         "sortable": false
                     },
                     {
@@ -225,7 +225,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -309,7 +309,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "16",
+                        "width": "17",
                         "sortable": false
                     },
                     {
@@ -318,7 +318,7 @@
                         "expl_de": null,
                         "expl_en": null,
                         "align": "left",
-                        "width": "14",
+                        "width": "15",
                         "team_column": true
                     },
                     {
@@ -396,13 +396,13 @@
                 "default_sort": ["_age_days"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim ersten Spiel", "expl_en": "Age at the first game", "align": "center", "width": "16"},
-                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "season_identifier": true},
-                    {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "date": true},
-                    {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "sortable": false}
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "18", "sortable": false},
+                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "team_column": true},
+                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "team_column": true},
+                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim ersten Spiel", "expl_en": "Age at the first game", "align": "center", "width": "18"},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "season_identifier": true},
+                    {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "date": true},
+                    {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "sortable": false}
                 ]
             }
         }
@@ -422,14 +422,14 @@
                 "default_sort": ["_age_days"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim ersten Tor", "expl_en": "Age at the first goal", "align": "center", "width": "16"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "17", "sortable": false},
+                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "15", "team_column": true},
+                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "15", "team_column": true},
+                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim ersten Tor", "expl_en": "Age at the first goal", "align": "center", "width": "17"},
                     {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "season_identifier": true},
                     {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "date": true},
                     {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "sortable": false},
-                    {"data_key": "goal_score", "col_header": "Spielstand beim Tor", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "sortable": false}
+                    {"data_key": "goal_score", "col_header": "Spielstand beim Tor", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "sortable": false}
                 ]
             }
         }
@@ -449,13 +449,13 @@
                 "default_sort": ["-_age_days"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim letzten Spiel", "expl_en": "Age at the last game", "align": "center", "width": "16"},
-                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "season_identifier": true},
-                    {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "date": true},
-                    {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "sortable": false}
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "18", "sortable": false},
+                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "team_column": true},
+                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "team_column": true},
+                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim letzten Spiel", "expl_en": "Age at the last game", "align": "center", "width": "18"},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "season_identifier": true},
+                    {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "date": true},
+                    {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "sortable": false}
                 ]
             }
         }
@@ -475,14 +475,14 @@
                 "default_sort": ["-_age_days"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "14", "team_column": true},
-                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim letzten Tor", "expl_en": "Age at the last goal", "align": "center", "width": "16"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "17", "sortable": false},
+                    {"data_key": "team", "col_header": "Team", "expl_de": null, "expl_en": null, "align": "left", "width": "15", "team_column": true},
+                    {"data_key": "opp", "col_header": "Gegner", "expl_de": null, "expl_en": null, "align": "left", "width": "15", "team_column": true},
+                    {"data_key": "_age_days", "age_reference_field": "game_date", "age_at_date": true, "col_header": "Alter", "expl_de": "Alter beim letzten Tor", "expl_en": "Age at the last goal", "align": "center", "width": "17"},
                     {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "season_identifier": true},
                     {"data_key": "game_date", "col_header": "Datum", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "date": true},
                     {"data_key": "score", "col_header": "Endstand", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "sortable": false},
-                    {"data_key": "goal_score", "col_header": "Spielstand beim Tor", "expl_de": null, "expl_en": null, "align": "center", "width": "9", "sortable": false}
+                    {"data_key": "goal_score", "col_header": "Spielstand beim Tor", "expl_de": null, "expl_en": null, "align": "center", "width": "8", "sortable": false}
                 ]
             }
         }
@@ -502,13 +502,13 @@
                 "default_sort": ["-streak_gp", "-season_cnt", "from_date"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Spieler während der Serie spielte", "expl_en": "Teams the player represented during the streak", "align": "left", "width": "20", "sortable": false},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Spieler", "expl_de": null, "expl_en": null, "align": "left", "width": "17", "sortable": false},
+                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Spieler während der Serie spielte", "expl_en": "Teams the player represented during the streak", "align": "left", "width": "26", "sortable": false},
                     {"data_key": "streak_gp", "col_header": "Länge", "expl_de": "Länge der Ironman-Serie in Spielen", "expl_en": "Length of the Ironman streak in games", "align": "right", "width": "10"},
                     {"data_key": "season_cnt", "col_header": "Volle Saisons", "expl_de": "Anzahl vollständig gespielter Spielzeiten innerhalb der Serie", "expl_en": "Number of full seasons played within the streak", "align": "right", "width": "10"},
-                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "13", "season_identifier": true},
-                    {"data_key": "from_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "12", "date": true},
-                    {"data_key": "to_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "12", "date": true}
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "14", "season_identifier": true},
+                    {"data_key": "from_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
+                    {"data_key": "to_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true}
                 ]
             }
         }
@@ -530,13 +530,13 @@
                 "default_sort": ["-length", "start_date"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "20", "sortable": false},
-                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "8"},
-                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
-                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
-                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "15", "season_identifier": true},
-                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "5"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "17", "sortable": false},
+                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "22", "sortable": false},
+                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "9"},
+                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "date": true},
+                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "date": true},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "16", "season_identifier": true},
+                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "6"},
                     {"data_key": "so_games", "col_header": "PS", "expl_de": "Davon im Penaltyschießen entschiedene Spiele", "expl_en": "Thereof games decided in a shootout", "align": "right", "width": "5"}
                 ]
             }
@@ -559,13 +559,13 @@
                 "default_sort": ["-length", "start_date"],
                 "columns": [
                     {"data_key": "rank", "col_header": "#", "expl_de": null, "expl_en": null, "sortable": false, "width": "3", "align": "right"},
-                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "16", "sortable": false},
-                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "20", "sortable": false},
-                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "8"},
-                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
-                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "10", "date": true},
-                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "15", "season_identifier": true},
-                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "5"},
+                    {"data_key": "name", "id_field": "player_id", "player_column": true, "col_header": "Torhüter", "expl_de": null, "expl_en": null, "align": "left", "width": "17", "sortable": false},
+                    {"data_key": "teams", "team_column": true, "col_header": "Teams", "expl_de": "Teams, für die der Torhüter während der Serie spielte", "expl_en": "Teams the goalie represented during the streak", "align": "left", "width": "22", "sortable": false},
+                    {"data_key": "length", "streak_length": true, "col_header": "Spiele", "expl_de": "Länge der Serie in Spielen mit Entscheidung", "expl_en": "Length of the streak in games with a decision", "align": "right", "width": "9"},
+                    {"data_key": "start_date", "col_header": "Von", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "date": true},
+                    {"data_key": "end_date", "col_header": "Bis", "expl_de": null, "expl_en": null, "align": "center", "width": "11", "date": true},
+                    {"data_key": "season", "col_header": "Saison", "expl_de": null, "expl_en": null, "align": "center", "width": "16", "season_identifier": true},
+                    {"data_key": "ot_games", "col_header": "VL", "expl_de": "Davon in der Verlängerung entschiedene Spiele", "expl_en": "Thereof games decided in overtime", "align": "right", "width": "6"},
                     {"data_key": "so_games", "col_header": "PS", "expl_de": "Davon im Penaltyschießen entschiedene Spiele", "expl_en": "Thereof games decided in a shootout", "align": "right", "width": "5"}
                 ]
             }

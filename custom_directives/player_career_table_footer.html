@@ -34,11 +34,12 @@
                 {{ team_season[col.base_value] > 0 ? team_season[col.data_key].toFixed(col.fixed) : '-' }}                    
             </span>
 
-            <span data-ng-if="col.data_key == 'sv_pctg'">
-                {{ team_season[col.data_key] != null ? team_season[col.data_key].toFixed(col.fixed) + ' %' : '-' }}
+            <!-- sv_pctg is null without shots (calculateFrom100Percentage), sh_pctg is 0 (calculatePercentage): check both -->
+            <span data-ng-if="['sv_pctg', 'sh_pctg'].includes(col.data_key)">
+                {{ team_season[col.base_value] > 0 && team_season[col.data_key] != null ? team_season[col.data_key].toFixed(col.fixed) + ' %' : '-' }}
             </span>
 
-            <span data-ng-if="!['gaa', 'sv_pctg'].includes(col.data_key)">
+            <span data-ng-if="!['gaa', 'sv_pctg', 'sh_pctg'].includes(col.data_key)">
                 {{ col.time ? svc.formatTime(team_season[col.data_key]) : col.fixed ? team_season[col.data_key].toFixed(col.fixed) : team_season[col.data_key] }}
                 {{ col.pctg ? ' %' : '' }}
             </span>

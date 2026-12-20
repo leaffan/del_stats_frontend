@@ -35,7 +35,7 @@
             </span>
 
             <span data-ng-if="col.data_key == 'sv_pctg'">
-                {{ team_season[col.base_value] > 0 ? team_season[col.data_key].toFixed(col.fixed) + ' %' : '-' }}                    
+                {{ team_season[col.data_key] != null ? team_season[col.data_key].toFixed(col.fixed) + ' %' : '-' }}
             </span>
 
             <span data-ng-if="!['gaa', 'sv_pctg'].includes(col.data_key)">

@@ -36,9 +36,8 @@
 
             <span data-ng-if="!ctrl.display_single_seasons">
                 <span data-ng-if="!(['rank', 'last_name', 'teams_cnt', 'championships', 'country', 'season'].includes(col.data_key))">
-                    <span data-ng-if="['ppg', 'shg'].includes(col.data_key) && ctrl.from_season < 1998 && stat.first_season < 1998" title="Ohne Daten vor 1998/1999.">*</span><!--
-                    --><span data-ng-if="['sog', 'sh_pctg'].includes(col.data_key) && ctrl.from_season < 1999 && stat.first_season < 1999" title="Ohne Daten vor 1999/2000.">**</span><!--
-                    -->{{col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
+                    <span data-ng-if="['sog', 'sh_pctg'].includes(col.data_key) && ctrl.from_season < 1999 && stat.first_season < 1999" title="Ohne Daten vor 1999/2000.">**</span>
+                    {{col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
                     {{col.pctg ? ' %' : ''}}
                 </span>
             </span>

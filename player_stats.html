@@ -247,7 +247,7 @@
                 <div class="input-group-prepend">
                     <label class="input-group-text w-100 justify-content-center">Mindestens absolvierte Spiele:</label>
                 </div>
-                <input class="form-control" type="text" inputmode="numeric" aria-label="Mindestens absolvierte Spiele" title="Anzahl Spiele eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGamesPlayedInput" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinGamesPlayedInput(false)" />
+                <input class="form-control" type="text" inputmode="numeric" aria-label="Mindestens absolvierte Spiele" title="Anzahl Spiele eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGamesPlayedInput" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinGamesPlayedInput(false)" data-ng-keydown="$event.key === 'Enter' && $event.target.blur()" />
                 <input type="range" aria-label="Mindestens absolvierte Spiele" data-ng-model="$parent.$parent.minGamesPlayed" class="custom-range" min="1" max="{{$parent.$parent.maxGamesPlayed}}" data-ng-change="syncMinGamesPlayedInput(false)" data-ng-on-change="applyMinFilters(false)">
             </div>
 
@@ -256,7 +256,7 @@
                     <div class="input-group-prepend">
                     <label class="input-group-text w-100 justify-content-center">Mindestens gespielte Eiszeit:</label>
                 </div>
-                <input class="form-control" type="text" aria-label="Mindestens gespielte Eiszeit" title="Minuten (z. B. 5) oder MM:SS (z. B. 5:30) eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minTimeOnIceInMinutesFormatted" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinTimeOnIceInput(false)" />
+                <input class="form-control" type="text" aria-label="Mindestens gespielte Eiszeit" title="Minuten (z. B. 5) oder MM:SS (z. B. 5:30) eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minTimeOnIceInMinutesFormatted" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinTimeOnIceInput(false)" data-ng-keydown="$event.key === 'Enter' && $event.target.blur()" />
                 <input type="range" aria-label="Mindestens gespielte Eiszeit" data-ng-model="$parent.$parent.minTimeOnIceInMinutes" class="custom-range" min="0" max="{{$parent.$parent.maxTimeOnIceInMinutes}}" data-ng-change="syncMinTimeOnIceInput(false)" data-ng-on-change="applyMinFilters(false)">
             </div>
 
@@ -265,7 +265,7 @@
                 <div class="input-group-prepend">
                     <label class="input-group-text w-100 justify-content-center">Mindestens absolvierte Spiele:</label>
                 </div>
-                <input class="form-control" type="text" inputmode="numeric" aria-label="Mindestens absolvierte Spiele" title="Anzahl Spiele eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGoalieGamesPlayedInput" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinGamesPlayedInput(true)" />
+                <input class="form-control" type="text" inputmode="numeric" aria-label="Mindestens absolvierte Spiele" title="Anzahl Spiele eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGoalieGamesPlayedInput" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinGamesPlayedInput(true)" data-ng-keydown="$event.key === 'Enter' && $event.target.blur()" />
                 <input type="range" aria-label="Mindestens absolvierte Spiele" data-ng-model="$parent.$parent.minGoalieGamesPlayed" class="custom-range" min="1" max="{{$parent.$parent.maxGoalieGamesPlayed}}" data-ng-change="syncMinGamesPlayedInput(true)" data-ng-on-change="applyMinFilters(true)">
             </div>
 
@@ -273,7 +273,7 @@
                 <div class="input-group-prepend">
                     <label class="input-group-text w-100 justify-content-center">Mindestens gespielte Eiszeit:</label>
                 </div>
-                <input class="form-control" type="text" aria-label="Mindestens gespielte Eiszeit" title="Minuten (z. B. 5) oder MM:SS (z. B. 5:30) eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutesFormatted" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinTimeOnIceInput(true)" />
+                <input class="form-control" type="text" aria-label="Mindestens gespielte Eiszeit" title="Minuten (z. B. 5) oder MM:SS (z. B. 5:30) eingeben, mit Enter übernehmen" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutesFormatted" data-ng-model-options="{ updateOn: 'change blur' }" data-ng-change="commitMinTimeOnIceInput(true)" data-ng-keydown="$event.key === 'Enter' && $event.target.blur()" />
                 <input type="range" aria-label="Mindestens gespielte Eiszeit" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutes" class="custom-range" min="0" max="{{$parent.$parent.maxGoalieTimeOnIceInMinutes}}" data-ng-change="syncMinTimeOnIceInput(true)" data-ng-on-change="applyMinFilters(true)">
             </div>
         </div>

@@ -257,7 +257,7 @@
                     <label class="input-group-text w-100 justify-content-center">Mindestens gespielte Eiszeit:</label>
                 </div>
                 <input class="form-control" type="text" data-ng-model="$parent.$parent.minTimeOnIceInMinutesFormatted" readonly />
-                <input type="range" data-ng-model="$parent.$parent.minTimeOnIceInMinutes" class="custom-range" min="1" max="{{$parent.$parent.maxTimeOnIceInMinutes}}" oninput="inputMinTimeOnIce()" onchange="changeMinTimeOnIce()">
+                <input type="range" data-ng-model="$parent.$parent.minTimeOnIceInMinutes" class="custom-range" min="0" max="{{$parent.$parent.maxTimeOnIceInMinutes}}" oninput="inputMinTimeOnIce()" onchange="changeMinTimeOnIce()">
             </div>
 
             <!-- 5v5 time on ice is used for corresponding table displays -->
@@ -283,7 +283,7 @@
                     <label class="input-group-text w-100 justify-content-center">Mindestens gespielte Eiszeit:</label>
                 </div>
                 <input class="form-control" type="text" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutesFormatted" readonly />
-                <input type="range" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutes" class="custom-range" min="1" max="{{$parent.$parent.maxGoalieTimeOnIceInMinutes}}" oninput="inputMinTimeOnIce()" onchange="changeMinTimeOnIce()">
+                <input type="range" data-ng-model="$parent.$parent.minGoalieTimeOnIceInMinutes" class="custom-range" min="0" max="{{$parent.$parent.maxGoalieTimeOnIceInMinutes}}" oninput="inputMinTimeOnIce()" onchange="changeMinTimeOnIce()">
             </div>
         </div>
 

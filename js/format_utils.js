@@ -19,6 +19,18 @@
         return hours + ':' + pad(minutes, 2) + ':' + pad(seconds, 2);
     }
 
+    // parses a typed minimum time on ice into seconds: a bare number means full
+    // minutes ("5" -> 300), "mm:ss" is taken as is ("5:30" -> 330) and an empty
+    // field means 0; anything else (seconds of 60 or more, a single seconds digit,
+    // letters, more than one colon) gives null so the caller can reject it
+    function parseMinutesSeconds(text) {
+        let trimmed = String(text === undefined || text === null ? '' : text).trim();
+        if (trimmed === '') return 0;
+        let match = /^(\d+)(?::([0-5]\d))?$/.exec(trimmed);
+        if (!match) return null;
+        return parseInt(match[1], 10) * 60 + (match[2] ? parseInt(match[2], 10) : 0);
+    }
+
     function calculateAge(birthDate, today, compact) {
         birthDate = new Date(birthDate);
         if (today === undefined) {
@@ -142,6 +154,7 @@
     const api = {
         pad: pad,
         formatDuration: formatDuration,
+        parseMinutesSeconds: parseMinutesSeconds,
         calculateAge: calculateAge,
         isTeamValidForSeason: isTeamValidForSeason,
         formatRecord: formatRecord,

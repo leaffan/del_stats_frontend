@@ -11,11 +11,16 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
         ctrl.seasonTypeSelect = 'RS';
     }
     ctrl.scoringStreakTypeSelect = $scope.scoringStreakTypeSelect = 'points';
+    // minimum games played/time on ice filters: each has a slider and an
+    // editable text field (...Input/...Formatted), the time on ice filter itself
+    // works in seconds (minTimeOnIce), the slider in full minutes
     $scope.minGamesPlayed = 1;
+    $scope.minGamesPlayedInput = '1';
     $scope.minTimeOnIce = 0;
     $scope.minTimeOnIceInMinutes = 0;
     $scope.minTimeOnIceInMinutesFormatted = '00:00';
     $scope.minGoalieGamesPlayed = 1;
+    $scope.minGoalieGamesPlayedInput = '1';
     $scope.minGoalieTimeOnIce = 0;
     $scope.minGoalieTimeOnIceInMinutes = 0;
     $scope.minGoalieTimeOnIceInMinutesFormatted = '00:00';
@@ -384,6 +389,7 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
             }),
         );
         $scope.maxGoalieTimeOnIceInMinutes = Math.floor($scope.maxGoalieTimeOnIce / 60);
+        capMinFiltersAtMaximum(true);
         if ($scope.minGoalieGamesPlayed > 1) {
             filtered_goalie_stats = filtered_goalie_stats.filter(
                 (stat_line) => stat_line.games_played >= $scope.minGoalieGamesPlayed,
@@ -562,6 +568,7 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
         );
         // converting time on ice from seconds into full minutes
         $scope.maxTimeOnIceInMinutes = Math.floor($scope.maxTimeOnIce / 60);
+        capMinFiltersAtMaximum(false);
 
         // applying minimum games played filter
         if ($scope.minGamesPlayed > 1) {
@@ -904,40 +911,92 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
         }
     };
 
-    changeMinGamesPlayed = function () {
-        if (ctrl.tableSelect.includes('goalie')) {
+    // minimum games played/time on ice filters: slider and text field are kept
+    // in sync in both directions, the stats are only re-filtered once a value is
+    // final, i.e. on slider release (ng-on-change) or on enter/blur in the text field
+    let minFilterKeys = function (isGoalie) {
+        let infix = isGoalie ? 'Goalie' : '';
+        return {
+            games: 'min' + infix + 'GamesPlayed',
+            gamesInput: 'min' + infix + 'GamesPlayedInput',
+            maxGames: 'max' + infix + 'GamesPlayed',
+            toi: 'min' + infix + 'TimeOnIce',
+            toiMinutes: 'min' + infix + 'TimeOnIceInMinutes',
+            toiInput: 'min' + infix + 'TimeOnIceInMinutesFormatted',
+            maxToi: 'max' + infix + 'TimeOnIce',
+        };
+    };
+
+    // maximum values are -Infinity/undefined as long as no stats are loaded
+    let capAtMaximum = function (value, maximum) {
+        return Number.isFinite(maximum) ? Math.min(value, maximum) : value;
+    };
+
+    // other filters (e.g. home games only) can lower the maximum below the
+    // chosen minimum, which would filter out everybody: move the minimum down
+    // to the new maximum before filtering, keeping slider and text field in sync
+    let capMinFiltersAtMaximum = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        if ($scope[keys.games] > $scope[keys.maxGames]) {
+            $scope[keys.games] = Math.max($scope[keys.maxGames], 1);
+            $scope[keys.gamesInput] = String($scope[keys.games]);
+        }
+        if ($scope[keys.toi] > $scope[keys.maxToi]) {
+            $scope[keys.toi] = Math.max($scope[keys.maxToi], 0);
+            $scope[keys.toiMinutes] = Math.floor($scope[keys.toi] / 60);
+            $scope[keys.toiInput] = svc.formatTime($scope[keys.toi]);
+        }
+    };
+
+    $scope.applyMinFilters = function (isGoalie) {
+        if (isGoalie) {
             $scope.filtered_goalie_stats = $scope.filterGoalieStats();
         } else {
             $scope.filtered_player_stats = $scope.filterStats();
         }
-        $scope.$apply();
     };
 
-    inputMinTimeOnIce = function () {
-        if (ctrl.tableSelect.includes('goalie')) {
-            $scope.minGoalieTimeOnIce = $scope.minGoalieTimeOnIceInMinutes * 60;
-            $scope.minGoalieTimeOnIceInMinutesFormatted =
-                svc.pad($scope.minGoalieTimeOnIceInMinutes, 2) + ':00';
-        } else {
-            $scope.minTimeOnIce = $scope.minTimeOnIceInMinutes * 60;
-            $scope.minTimeOnIceInMinutesFormatted =
-                svc.pad($scope.minTimeOnIceInMinutes, 2) + ':00';
-        }
+    // slider moved: mirror its value into the text field while dragging
+    $scope.syncMinGamesPlayedInput = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        $scope[keys.gamesInput] = String($scope[keys.games]);
     };
 
-    changeMinTimeOnIce = function () {
-        if (ctrl.tableSelect.includes('goalie')) {
-            $scope.minGoalieTimeOnIce = $scope.minGoalieTimeOnIceInMinutes * 60;
-            $scope.minGoalieTimeOnIceInMinutesFormatted =
-                svc.pad($scope.minGoalieTimeOnIceInMinutes, 2) + ':00';
-            $scope.filtered_goalie_stats = $scope.filterGoalieStats();
-        } else {
-            $scope.minTimeOnIce = $scope.minTimeOnIceInMinutes * 60;
-            $scope.minTimeOnIceInMinutesFormatted =
-                svc.pad($scope.minTimeOnIceInMinutes, 2) + ':00';
-            $scope.filtered_player_stats = $scope.filterStats();
+    $scope.syncMinTimeOnIceInput = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        $scope[keys.toi] = $scope[keys.toiMinutes] * 60;
+        $scope[keys.toiInput] = svc.formatTime($scope[keys.toi]);
+    };
+
+    // text field committed: whole numbers only, empty means 1 (filter off),
+    // too large is capped, anything invalid restores the previous value
+    $scope.commitMinGamesPlayedInput = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        let text = String($scope[keys.gamesInput] || '').trim();
+        if (text !== '' && !/^\d+$/.test(text)) {
+            $scope[keys.gamesInput] = String($scope[keys.games]);
+            return;
         }
-        $scope.$apply();
+        let games = text === '' ? 1 : Math.max(parseInt(text, 10), 1);
+        $scope[keys.games] = capAtMaximum(games, $scope[keys.maxGames]);
+        $scope[keys.gamesInput] = String($scope[keys.games]);
+        $scope.applyMinFilters(isGoalie);
+    };
+
+    // a bare number counts as full minutes, mm:ss sets the exact value; the
+    // slider can only show full minutes, so it moves to the minute below
+    $scope.commitMinTimeOnIceInput = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        let seconds = FormatUtils.parseMinutesSeconds($scope[keys.toiInput]);
+        if (seconds === null) {
+            $scope[keys.toiInput] = svc.formatTime($scope[keys.toi]);
+            return;
+        }
+        seconds = capAtMaximum(seconds, $scope[keys.maxToi]);
+        $scope[keys.toi] = seconds;
+        $scope[keys.toiMinutes] = Math.floor(seconds / 60);
+        $scope[keys.toiInput] = svc.formatTime(seconds);
+        $scope.applyMinFilters(isGoalie);
     };
 
     let loadMoreRecords = function () {

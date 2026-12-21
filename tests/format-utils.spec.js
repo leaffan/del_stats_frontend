@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const {
     pad,
     formatDuration,
+    parseMinutesSeconds,
     calculateAge,
     isTeamValidForSeason,
     formatRecord,
@@ -48,6 +49,42 @@ test.describe('formatDuration', () => {
 
     test('drops fractional seconds instead of rounding', () => {
         expect(formatDuration(3661.9)).toBe('1:01:01');
+    });
+});
+
+test.describe('parseMinutesSeconds', () => {
+    test('a bare number means full minutes', () => {
+        expect(parseMinutesSeconds('5')).toBe(300);
+        expect(parseMinutesSeconds('05')).toBe(300);
+        expect(parseMinutesSeconds('1234')).toBe(74040);
+    });
+
+    test('mm:ss is taken as is', () => {
+        expect(parseMinutesSeconds('5:30')).toBe(330);
+        expect(parseMinutesSeconds('05:30')).toBe(330);
+        expect(parseMinutesSeconds('0:59')).toBe(59);
+        expect(parseMinutesSeconds('120:00')).toBe(7200);
+    });
+
+    test('empty input, zero and surrounding whitespace', () => {
+        expect(parseMinutesSeconds('')).toBe(0);
+        expect(parseMinutesSeconds('   ')).toBe(0);
+        expect(parseMinutesSeconds(undefined)).toBe(0);
+        expect(parseMinutesSeconds(null)).toBe(0);
+        expect(parseMinutesSeconds('0')).toBe(0);
+        expect(parseMinutesSeconds(' 5:30 ')).toBe(330);
+    });
+
+    test('rejects anything else', () => {
+        expect(parseMinutesSeconds('5:60')).toBeNull();
+        expect(parseMinutesSeconds('5:75')).toBeNull();
+        expect(parseMinutesSeconds('5:3')).toBeNull();
+        expect(parseMinutesSeconds('5:')).toBeNull();
+        expect(parseMinutesSeconds(':30')).toBeNull();
+        expect(parseMinutesSeconds('5:3:1')).toBeNull();
+        expect(parseMinutesSeconds('abc')).toBeNull();
+        expect(parseMinutesSeconds('-5')).toBeNull();
+        expect(parseMinutesSeconds('5.5')).toBeNull();
     });
 });
 

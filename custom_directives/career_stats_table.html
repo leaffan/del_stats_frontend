@@ -37,19 +37,20 @@
             <span data-ng-if="!ctrl.display_single_seasons">
                 <span data-ng-if="!(['rank', 'last_name', 'teams_cnt', 'championships', 'country', 'season'].includes(col.data_key))">
                     <!-- shots are only recorded from 1999/2000 on: without any such season in the displayed range there is nothing to show -->
-                    <span data-ng-if="['sog', 'sh_pctg'].includes(col.data_key) && (stat.last_season < 1999 || ctrl.to_season < 1999)" title="Keine Daten vor 1999/2000.">-</span>
-                    <span data-ng-if="!(['sog', 'sh_pctg'].includes(col.data_key) && (stat.last_season < 1999 || ctrl.to_season < 1999))">
-                        <span data-ng-if="['sog', 'sh_pctg'].includes(col.data_key) && ctrl.from_season < 1999 && stat.first_season < 1999" title="Ohne Daten vor 1999/2000.">**</span>
-                        {{col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
-                        {{col.pctg ? ' %' : ''}}
+                    <span data-ng-if="['sog', 'sh_pctg', 'sv_pctg'].includes(col.data_key) && (stat.last_season < 1999 || ctrl.to_season < 1999)" title="Keine Daten vor 1999/2000.">-</span>
+                    <span data-ng-if="!(['sog', 'sh_pctg', 'sv_pctg'].includes(col.data_key) && (stat.last_season < 1999 || ctrl.to_season < 1999))">
+                        <span data-ng-if="['sog', 'sh_pctg', 'sv_pctg'].includes(col.data_key) && ctrl.from_season < 1999 && stat.first_season < 1999" title="Ohne Daten vor 1999/2000.">**</span>
+                        <!-- percentages without a value or without a base (e.g. FAC% without any faceoffs) show '-' -->
+                        {{ col.pctg && (stat[col.data_key] == null || col.base_value && !(stat[col.base_value] > 0)) ? '-' : col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
+                        {{ col.pctg && (stat[col.data_key] == null || col.base_value && !(stat[col.base_value] > 0)) ? '' : col.pctg ? ' %' : ''}}
                     </span>
                 </span>
             </span>
 
             <span data-ng-if="ctrl.display_single_seasons">
                 <span data-ng-if="!(['rank', 'last_name', 'teams_cnt', 'championships', 'country', 'season'].includes(col.data_key))">
-                    {{ col.valid_from && stat.season < col.valid_from ? '-' : col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
-                    {{ col.valid_from && stat.season < col.valid_from ? '' : col.pctg ? ' %' : ''}}
+                    {{ col.valid_from && stat.season < col.valid_from || col.pctg && (stat[col.data_key] == null || col.base_value && !(stat[col.base_value] > 0)) ? '-' : col.data_key == 'total_so' ? svc.getShutouts(stat) : col.time ? svc.formatTime(stat[col.data_key]) : col.fixed ? stat[col.data_key].toFixed(col.fixed) : stat[col.data_key]}}
+                    {{ col.valid_from && stat.season < col.valid_from || col.pctg && (stat[col.data_key] == null || col.base_value && !(stat[col.base_value] > 0)) ? '' : col.pctg ? ' %' : ''}}
                 </span>
             </span>
 

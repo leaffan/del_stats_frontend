@@ -14,7 +14,7 @@
         {"data_key": "shg", "col_header": "SHG", "expl_de": "Tore in Unterzahl", "expl_en": "Shorthanded Goals", "width": 5, "align": "right"},
         {"data_key": "gwg", "col_header": "GWG", "expl_de": "Siegtore", "expl_en": "Game Winning Goals", "width": 5, "align": "right"},
         {"data_key": "sog", "col_header": "SOG", "expl_de": "Torschüsse", "expl_en": "Shots On Goal", "width": 7, "align": "right"},
-        {"data_key": "sh_pctg", "col_header": "SH%", "expl_de": "Schussquote", "expl_en": "Shooting Percentage", "width": 7, "align": "right", "fixed": 1, "pctg": true},
+        {"data_key": "sh_pctg", "col_header": "SH%", "expl_de": "Schussquote", "expl_en": "Shooting Percentage", "width": 7, "align": "right", "fixed": 1, "pctg": true, "base_value": "sog"},
         {"data_key": "gpg", "col_header": "G/G", "expl_de": "Tore pro Spiel", "expl_en": "Goals/Game", "width": 7, "align": "right", "fixed": 2},
         {"data_key": "ptspg", "col_header": "P/G", "expl_de": "Punkte pro Spiel", "expl_en": "Points/Game", "width": 7, "align": "right", "fixed": 2}
     ],
@@ -33,7 +33,7 @@
         {"data_key": "ppg", "col_header": "PPG", "expl_de": "Tore in Überzahl", "expl_en": "Powerplay Goals", "width": 5, "align": "right"},
         {"data_key": "shg", "col_header": "SHG", "expl_de": "Tore in Unterzahl", "expl_en": "Shorthanded Goals", "width": 5, "align": "right"},
         {"data_key": "sog", "col_header": "SOG", "expl_de": "Torschüsse", "expl_en": "Shots On Goal", "width": 5, "align": "right", "valid_from": 1999},
-        {"data_key": "sh_pctg", "col_header": "SH%", "expl_de": "Schussquote", "expl_en": "Shooting Percentage", "width": 6, "align": "right", "fixed": 1, "pctg": true, "valid_from": 1999},
+        {"data_key": "sh_pctg", "col_header": "SH%", "expl_de": "Schussquote", "expl_en": "Shooting Percentage", "width": 6, "align": "right", "fixed": 1, "pctg": true, "valid_from": 1999, "base_value": "sog"},
         {"data_key": "gpg", "col_header": "G/G", "expl_de": "Tore pro Spiel", "expl_en": "Goals/Game", "width": 6, "align": "right", "fixed": 2},
         {"data_key": "ptspg", "col_header": "P/G", "expl_de": "Punkte pro Spiel", "expl_en": "Points/Game", "width": 6, "align": "right", "fixed": 2}
     ],

@@ -982,6 +982,17 @@ app.directive('careerStatsTable', [
     },
 ]);
 
+// jersey in team colors, see js/jersey_utils.js
+app.directive('jerseyIcon', function () {
+    return {
+        restrict: 'E',
+        scope: {
+            jersey: '<',
+        },
+        templateUrl: 'custom_directives/jersey_icon.html',
+    };
+});
+
 app.directive('playerCareerTable', [
     'svc',
     function (svc) {

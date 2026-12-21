@@ -140,6 +140,24 @@ app.controller('playerCareerController', function ($scope, $http, $routeParams, 
             });
     });
 
+    // loading jersey numbers worn by the player, there are none if the file is missing
+    cfgLoader
+        .teamsHistoric()
+        .then(function (teamsRes) {
+            return $http
+                .get('data/jersey_numbers/per_player/' + $scope.player_id + '.json')
+                .then(function (res) {
+                    let jerseys = JerseyUtils.buildJerseys(res.data.numbers, teamsRes.data);
+                    $scope.jerseys = jerseys.main;
+                    $scope.brief_jerseys = JerseyUtils.describeBriefJerseys(jerseys.brief);
+                });
+        })
+        .catch(function () {
+            $scope.jerseys = [];
+            $scope.brief_jerseys = '';
+        });
+    $scope.min_jersey_share = JerseyUtils.MIN_TEAM_SHARE * 100;
+
     // combining regular seasons with more than one team to an additional season (with order 0),
     // marking the single team seasons as partial, returning whether there were any
     ctrl.combinePartialSeasons = function (seasons, statsToAggregate) {

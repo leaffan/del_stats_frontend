@@ -54,6 +54,7 @@ module.exports = [
                 StatCategorization: 'readonly',
                 CareerStatUtils: 'readonly',
                 CareerStatsOppUtils: 'readonly',
+                JerseyUtils: 'readonly',
                 ShotFilters: 'readonly',
             },
         },

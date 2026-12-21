@@ -389,6 +389,7 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
             }),
         );
         $scope.maxGoalieTimeOnIceInMinutes = Math.floor($scope.maxGoalieTimeOnIce / 60);
+        capMinFiltersAtMaximum(true);
         if ($scope.minGoalieGamesPlayed > 1) {
             filtered_goalie_stats = filtered_goalie_stats.filter(
                 (stat_line) => stat_line.games_played >= $scope.minGoalieGamesPlayed,
@@ -567,6 +568,7 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
         );
         // converting time on ice from seconds into full minutes
         $scope.maxTimeOnIceInMinutes = Math.floor($scope.maxTimeOnIce / 60);
+        capMinFiltersAtMaximum(false);
 
         // applying minimum games played filter
         if ($scope.minGamesPlayed > 1) {
@@ -928,6 +930,22 @@ app.controller('plrStatsController', function ($scope, $http, $window, $routePar
     // maximum values are -Infinity/undefined as long as no stats are loaded
     let capAtMaximum = function (value, maximum) {
         return Number.isFinite(maximum) ? Math.min(value, maximum) : value;
+    };
+
+    // other filters (e.g. home games only) can lower the maximum below the
+    // chosen minimum, which would filter out everybody: move the minimum down
+    // to the new maximum before filtering, keeping slider and text field in sync
+    let capMinFiltersAtMaximum = function (isGoalie) {
+        let keys = minFilterKeys(isGoalie);
+        if ($scope[keys.games] > $scope[keys.maxGames]) {
+            $scope[keys.games] = Math.max($scope[keys.maxGames], 1);
+            $scope[keys.gamesInput] = String($scope[keys.games]);
+        }
+        if ($scope[keys.toi] > $scope[keys.maxToi]) {
+            $scope[keys.toi] = Math.max($scope[keys.maxToi], 0);
+            $scope[keys.toiMinutes] = Math.floor($scope[keys.toi] / 60);
+            $scope[keys.toiInput] = svc.formatTime($scope[keys.toi]);
+        }
     };
 
     $scope.applyMinFilters = function (isGoalie) {

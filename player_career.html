@@ -33,7 +33,7 @@
                 </ul>
             </div>
             <div class="col-md-6 pl-0 my-1" data-ng-if="jerseys.length">
-                <jersey-icon class="d-inline-block mr-1 mb-1" data-ng-repeat="jersey in jerseys" jersey="jersey" title="{{ jersey.title }}"></jersey-icon>
+                <a class="d-inline-block mr-1 mb-1" data-ng-repeat="jersey in jerseys" data-ng-href="#!/jersey_numbers/{{ jersey.number }}" title="{{ jersey.title }}"><jersey-icon jersey="jersey"></jersey-icon></a>
                 <div class="small" data-ng-if="brief_jerseys" title="Nummern mit weniger als {{ min_jersey_share }} % der Spiele für das jeweilige Team">außerdem kurzzeitig: {{ brief_jerseys }}</div>
             </div>
         </div>

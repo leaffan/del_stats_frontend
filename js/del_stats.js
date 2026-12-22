@@ -82,6 +82,12 @@ app.config([
                 controller: 'playerCareerController as ctrl',
                 reloadOnSearch: false,
             })
+            .when('/jersey_numbers/:number?', {
+                title: 'Rückennummern',
+                templateUrl: 'jersey_numbers.html',
+                controller: 'jerseyNumbersController as ctrl',
+                reloadOnSearch: false,
+            })
             .when('/team_trivia/:category?/:seasonType?', {
                 title: 'Team-Trivia',
                 templateUrl: 'team_trivia.html',

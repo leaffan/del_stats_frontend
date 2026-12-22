@@ -82,6 +82,12 @@ app.config([
                 controller: 'playerCareerController as ctrl',
                 reloadOnSearch: false,
             })
+            .when('/jersey_numbers/:number?', {
+                title: 'Rückennummern',
+                templateUrl: 'jersey_numbers.html',
+                controller: 'jerseyNumbersController as ctrl',
+                reloadOnSearch: false,
+            })
             .when('/team_trivia/:category?/:seasonType?', {
                 title: 'Team-Trivia',
                 templateUrl: 'team_trivia.html',
@@ -981,6 +987,19 @@ app.directive('careerStatsTable', [
         };
     },
 ]);
+
+// jersey ({number, colors: [border, background, number], title (optional)}) in team colors, width
+// in pixels (default: 45), see also js/jersey_utils.js
+app.directive('jerseyIcon', function () {
+    return {
+        restrict: 'E',
+        scope: {
+            jersey: '<',
+            width: '@',
+        },
+        templateUrl: 'custom_directives/jersey_icon.html',
+    };
+});
 
 app.directive('playerCareerTable', [
     'svc',

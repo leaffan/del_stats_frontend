@@ -122,6 +122,13 @@ caption {
     padding-left: 2rem;
 }
 
+/* columns of the jersey numbers table: rank, player and games are fixed, the jerseys (never wrapped)
+   take just the space they need, teams and seasons share the rest according to their content */
+.jersey-numbers .col-rank { width: 2rem; }
+.jersey-numbers .col-jersey { width: 1px; }
+.jersey-numbers .col-last_name { width: 9rem; }
+.jersey-numbers .col-gp { width: 3.75rem; }
+
 .rink-wrapper {
     width: 100%;
 }

@@ -1,0 +1,35 @@
+[
+    {
+        "data_key": "rank",
+        "col_header": "#",
+        "sortable": false,
+        "align": "center"
+    },
+    {
+        "data_key": "jersey",
+        "col_header": "Trikot",
+        "sortable": false,
+        "align": "center"
+    },
+    {
+        "data_key": "last_name",
+        "col_header": "Spieler",
+        "align": "left"
+    },
+    {
+        "data_key": "team",
+        "col_header": "Team",
+        "align": "left"
+    },
+    {
+        "data_key": "season",
+        "col_header": "Saisons",
+        "align": "left"
+    },
+    {
+        "data_key": "gp",
+        "col_header": "Spiele",
+        "expl_de": "Spiele mit dieser Nummer (Hauptrunde und Playoffs)",
+        "align": "right"
+    }
+]

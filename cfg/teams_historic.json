@@ -5,7 +5,8 @@
         "full_name": "SC Bietigheim Steelers",
         "location": "Bietigheim",
         "active": false,
-        "id": 22
+        "id": 22,
+        "colors": ["#A6A8A8", "#008953", "#FFFFFF"]
     },
     {
         "abbr": "DRE",
@@ -13,7 +14,8 @@
         "full_name": "Dresdner Eislöwen",
         "location": "Dresden",
         "active": false,
-        "id": 62
+        "id": 62,
+        "colors": ["#082355", "#FFFFFF", "#009FE3"]
     },
     {
         "abbr": "AEV",
@@ -21,7 +23,8 @@
         "full_name": "Augsburger Panther",
         "location": "Augsburg",
         "active": true,
-        "id": 13
+        "id": 13,
+        "colors": ["#C00D1E", "#32553B", "#FFFFFF"]
     },
     {
         "abbr": "EBB",
@@ -29,7 +32,8 @@
         "full_name": "Eisbären Berlin",
         "location": "Berlin",
         "active": true,
-        "id": 3
+        "id": 3,
+        "colors": ["#D61825", "#1C2B64", "#FFFFFF"]
     },
     {
         "abbr": "BHV",
@@ -37,7 +41,8 @@
         "full_name": "Pinguins Bremerhaven",
         "location": "Bremerhaven",
         "active": true,
-        "id": 9
+        "id": 9,
+        "colors": ["#C00D0E", "#FFFFFF", "#C00D0E"]
     },
     {
         "abbr": "DEG",
@@ -45,7 +50,8 @@
         "full_name": "Düsseldorfer EG",
         "location": "Düsseldorf",
         "active": false,
-        "id": 4
+        "id": 4,
+        "colors": ["#E1051B", "#F9B800", "#E1051B"]
     },
     {
         "abbr": "ING",
@@ -53,7 +59,8 @@
         "full_name": "ERC Ingolstadt",
         "location": "Ingolstadt",
         "active": true,
-        "id": 1
+        "id": 1,
+        "colors": ["#27A6C4", "#0D2C5D", "#FFFFFF"]
     },
     {
         "abbr": "IEC",
@@ -61,7 +68,8 @@
         "full_name": "Iserlohn Roosters",
         "location": "Iserlohn",
         "active": true,
-        "id": 7
+        "id": 7,
+        "colors": ["#1A3C85", "#FFFFFF", "#1A3C85"]
     },
     {
         "abbr": "KEC",
@@ -69,7 +77,8 @@
         "full_name": "Kölner Haie",
         "location": "Köln",
         "active": true,
-        "id": 11
+        "id": 11,
+        "colors": ["#000000", "#E30613", "#FFFFFF"]
     },
     {
         "abbr": "KEV",
@@ -77,7 +86,8 @@
         "full_name": "Krefeld Pinguine",
         "location": "Krefeld",
         "active": true,
-        "id": 5
+        "id": 5,
+        "colors": ["#000000", "#FFEC00", "#000000"]
     },
     {
         "abbr": "MAN",
@@ -85,7 +95,8 @@
         "full_name": "Adler Mannheim",
         "location": "Mannheim",
         "active": true,
-        "id": 2
+        "id": 2,
+        "colors": ["#F0192D", "#004289", "#FFFFFF"]
     },
     {
         "abbr": "RBM",
@@ -93,7 +104,8 @@
         "full_name": "EHC Red Bull München",
         "location": "München",
         "active": true,
-        "id": 12
+        "id": 12,
+        "colors": ["#BB0508", "#1A2E56", "#FFFFFF"]
     },
     {
         "abbr": "NIT",
@@ -101,7 +113,8 @@
         "full_name": "Nürnberg Ice Tigers",
         "location": "Nürnberg",
         "active": true,
-        "id": 13
+        "id": 13,
+        "colors": ["#E2001A", "#0A183C", "#FFFFFF"]
     },
     {
         "abbr": "SWW",
@@ -109,7 +122,8 @@
         "full_name": "Schwenninger Wild Wings",
         "location": "Schwenningen",
         "active": true,
-        "id": 15
+        "id": 15,
+        "colors": ["#1756AD", "#FFFFFF", "#1756AD"]
     },
     {
         "abbr": "STR",
@@ -117,7 +131,8 @@
         "full_name": "Straubing Tigers",
         "location": "Straubing",
         "active": true,
-        "id": 6
+        "id": 6,
+        "colors": ["#0055A4", "#FFFFFF", "#0055A4"]
     },
     {
         "abbr": "WOB",
@@ -125,7 +140,8 @@
         "full_name": "Grizzlys Wolfsburg",
         "location": "Wolfsburg",
         "active": true,
-        "id": 8
+        "id": 8,
+        "colors": ["#000000", "#EB6911", "#000000"]
     },
     {
         "abbr": "FRA",
@@ -134,7 +150,15 @@
         "location": "Frankfurt",
         "active": true,
         "id": 44,
-        "archive_id": 18
+        "archive_id": 18,
+        "colors": ["#000000", "#A5ACAF", "#FA4D09"],
+        "earlier": [
+            {
+                "to_season": 2009,
+                "full_name": "Frankfurt Lions",
+                "colors": ["#000000", "#34C5D1", "#000000"]
+            }
+        ]
     },
     {
         "abbr": "HAN",
@@ -142,7 +166,8 @@
         "full_name": "Hannover Scorpions",
         "location": "Hannover",
         "active": false,
-        "archive_id": 15
+        "archive_id": 15,
+        "colors": ["#DD0000", "#000000", "#DD0000"]
     },
     {
         "abbr": "HHF",
@@ -150,7 +175,8 @@
         "full_name": "Hamburg Freezers",
         "location": "Hamburg",
         "active": false,
-        "archive_id": 3
+        "archive_id": 3,
+        "colors": ["#87CEFA", "#FFFFFF", "#2A8CC7"]
     },
     {
         "abbr": "KAS",
@@ -158,7 +184,8 @@
         "full_name": "Kassel Huskies",
         "location": "Kassel",
         "active": false,
-        "archive_id": 17
+        "archive_id": 17,
+        "colors": ["#89A9CC", "#004488", "#FFFFFF"]
     },
     {
         "abbr": "WFR",
@@ -166,7 +193,8 @@
         "full_name": "Wölfe Freiburg",
         "location": "Freiburg",
         "active": false,
-        "archive_id": 24
+        "archive_id": 24,
+        "colors": ["#EE0910", "#082B85", "#FFFFFF"]
     },
     {
         "abbr": "DUI",
@@ -174,7 +202,8 @@
         "full_name": "Füchse Duisburg",
         "location": "Duisburg",
         "active": false,
-        "archive_id": 34
+        "archive_id": 34,
+        "colors": ["#000000", "#EE1122", "#000000"]
     },
     {
         "abbr": "RLO",
@@ -182,7 +211,8 @@
         "full_name": "Revier Löwen Oberhausen",
         "location": "Oberhausen",
         "active": false,
-        "archive_id": 21
+        "archive_id": 21,
+        "colors": ["#D40000", "#008B00", "#FFFFFF"]
     },
     {
         "abbr": "ECH",
@@ -190,7 +220,8 @@
         "full_name": "EC Hannover",
         "location": "Hannover",
         "active": false,
-        "archive_id": 25
+        "archive_id": 25,
+        "colors": ["#1C3F94", "#E50003", "#FFFFFF"]
     },
     {
         "abbr": "CAP",
@@ -198,7 +229,8 @@
         "full_name": "Berlin Capitals",
         "location": "Berlin",
         "active": false,
-        "archive_id": 20
+        "archive_id": 20,
+        "colors": ["#000000", "#FFFFFF", "#D9232E"]
     },
     {
         "abbr": "SBR",
@@ -206,7 +238,8 @@
         "full_name": "Starbulls Rosenheim",
         "location": "Rosenheim",
         "active": false,
-        "archive_id": 16
+        "archive_id": 16,
+        "colors": ["#005041", "#FFFFFF", "#005041"]
     },
     {
         "abbr": "MUC",
@@ -214,7 +247,8 @@
         "full_name": "München Barons",
         "location": "München",
         "active": false,
-        "archive_id": 19
+        "archive_id": 19,
+        "colors": ["#0066BB", "#FFFFFF", "#0066BB"]
     },
     {
         "abbr": "MOS",
@@ -222,7 +256,8 @@
         "full_name": "Moskitos Essen",
         "location": "Essen",
         "active": false,
-        "archive_id": 22
+        "archive_id": 22,
+        "colors": ["#009999", "#551188", "#FFFFFF"]
     },
     {
         "abbr": "ESV",
@@ -230,7 +265,8 @@
         "full_name": "Kaufbeurer Adler",
         "location": "Kaufbeuren",
         "active": false,
-        "archive_id": 26
+        "archive_id": 26,
+        "colors": ["#FFD500", "#DC143C", "#FFD500"]
     },
     {
         "abbr": "EVL",
@@ -238,7 +274,8 @@
         "full_name": "EV Landshut",
         "location": "Landshut",
         "active": false,
-        "archive_id": 27
+        "archive_id": 27,
+        "colors": ["#E8000D", "#FFFFFF", "#E8000D"]
     },
     {
         "abbr": "MAD",
@@ -246,7 +283,8 @@
         "full_name": "Maddogs München",
         "location": "München",
         "active": false,
-        "archive_id": 28
+        "archive_id": 28,
+        "colors": ["#9AA3C7", "#2E3A7E", "#FFFFFF"]
     },
     {
         "abbr": "ECR",
@@ -254,7 +292,8 @@
         "full_name": "Ratinger Löwen",
         "location": "Ratingen",
         "active": false,
-        "archive_id": 29
+        "archive_id": 29,
+        "colors": ["#F58220", "#00753A", "#FFFFFF"]
     },
     {
         "abbr": "ESG",
@@ -262,7 +301,8 @@
         "full_name": "ESG Füchse Sachsen Weißwasser",
         "location": "Weißwasser",
         "active": false,
-        "archive_id": 30
+        "archive_id": 30,
+        "colors": ["#FFDD00", "#0046AD", "#FFDD00"]
     },
     {
         "abbr": "SCR",
@@ -270,7 +310,8 @@
         "full_name": "SC Riessersee",
         "location": "Riessersee",
         "active": false,
-        "archive_id": 31
+        "archive_id": 31,
+        "colors": ["#00008B", "#FFFFFF", "#00008B"]
     },
     {
         "abbr": "ERD",
@@ -278,7 +319,8 @@
         "full_name": "Erding Jets",
         "location": "Erding",
         "active": false,
-        "archive_id": 32
+        "archive_id": 32,
+        "colors": ["#8CB69C", "#196D39", "#FFFFFF"]
     },
     {
         "abbr": "NEU",
@@ -286,6 +328,7 @@
         "full_name": "EHC Neuwied",
         "location": "Neuwied",
         "active": false,
-        "archive_id": 33
+        "archive_id": 33,
+        "colors": ["#B8BCC7", "#020264", "#FFFFFF"]
     }
 ]

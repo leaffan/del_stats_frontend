@@ -1,0 +1,6 @@
+<svg viewBox="0 0 60 80" ng-attr-width="{{ width || 45 }}" ng-attr-height="{{ (width || 45) * 4 / 3 }}" role="img" aria-label="{{ jersey.title || 'Nr. ' + jersey.number }}">
+    <title>{{ jersey.title || 'Nr. ' + jersey.number }}</title>
+    <rect x="0" y="0" height="80" width="60" rx="6" ng-attr-fill="{{ jersey.colors[0] }}"></rect>
+    <rect x="7" y="7" height="66" width="46" rx="2" ng-attr-fill="{{ jersey.colors[1] }}"></rect>
+    <text class="jersey" x="50%" y="50" ng-attr-fill="{{ jersey.colors[2] }}" font-size="3em" text-anchor="middle">{{ jersey.number }}</text>
+</svg>

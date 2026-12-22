@@ -71,6 +71,7 @@ The following structure is expected at runtime:
 | `data/po_series.json`     | Playoff series results                                        |
 | `data/{season}/`          | Per-season player, goalie, and team game stats (JSON and CSV) |
 | `data/career_stats/`      | Aggregated career stats per player and team                   |
+| `data/jersey_numbers/`    | Jersey numbers worn, per player and per number                |
 | `data/h2h_data/`          | Head-to-head records for each team pair                       |
 | `data/team_records/`      | All-time and playoff records per team                         |
 | `data/calendars/`         | ICS calendar files per team (also excluded via `*.ics`)       |

@@ -982,12 +982,14 @@ app.directive('careerStatsTable', [
     },
 ]);
 
-// jersey in team colors, see js/jersey_utils.js
+// jersey ({number, colors: [border, background, number], title (optional)}) in team colors, width
+// in pixels (default: 45), see also js/jersey_utils.js
 app.directive('jerseyIcon', function () {
     return {
         restrict: 'E',
         scope: {
             jersey: '<',
+            width: '@',
         },
         templateUrl: 'custom_directives/jersey_icon.html',
     };

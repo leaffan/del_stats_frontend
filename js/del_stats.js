@@ -88,6 +88,12 @@ app.config([
                 controller: 'jerseyNumbersController as ctrl',
                 reloadOnSearch: false,
             })
+            .when('/all_time_standings', {
+                title: 'Ewige Tabelle',
+                templateUrl: 'all_time_standings.html',
+                controller: 'allTimeStandingsController as ctrl',
+                reloadOnSearch: false,
+            })
             .when('/team_trivia/:category?/:seasonType?', {
                 title: 'Team-Trivia',
                 templateUrl: 'team_trivia.html',

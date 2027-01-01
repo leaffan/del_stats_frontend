@@ -35,7 +35,7 @@
         rest_0: (game) => game.rest === 0,
         rest_1: (game) => game.rest === 1,
         rest_2: (game) => game.rest === 2,
-        rest_3: (game) => game.rest === 3,
+        rest_3: (game) => game.rest >= 3,
         b2b: (game) => game.b2b === true,
     };
 

@@ -1,0 +1,148 @@
+<div class="container" data-ng-app="delStatsApp">
+    <div class="alert alert-info main-bg shadow mb-2">
+        <a href="#!"><b>Startseite</b></a> | <a href="#!/team_stats/{{ ctrl.current_season }}"><b>Teamstatistiken</b></a>
+    </div>
+
+    <div class="alert alert-info main-bg shadow mb-2">
+        <h1 class="mb-0">Ewige Tabelle der DEL</h1>
+    </div>
+
+    <form>
+        <div class="form-row mb-1">
+            <div class="input-group col-6 col-md-4">
+                <select id="phase_select" class="form-control" aria-label="Saisonphase" data-ng-model="ctrl.phase" data-ng-change="ctrl.changeFilter()">
+                    <option value="">Hauptrunde und Playoffs</option>
+                    <option value="RS">Hauptrunde</option>
+                    <option value="PO">Playoffs</option>
+                </select>
+            </div>
+            <div class="input-group col-6 col-md-4 pl-0">
+                <select id="home_road_select" class="form-control" aria-label="Heim-/Auswärtsspiele" data-ng-model="ctrl.home_road" data-ng-change="ctrl.changeFilter()">
+                    <option value="">Heim-/Auswärtsspiele</option>
+                    <option value="home">Heimspiele</option>
+                    <option value="road">Auswärtsspiele</option>
+                </select>
+            </div>
+            <div class="input-group col-12 col-md-4 pl-md-0 mt-1 mt-md-0">
+                <select id="situation_select" class="form-control" aria-label="Spielsituation" data-ng-model="ctrl.situation" data-ng-change="ctrl.changeFilter()">
+                    <option value="">Nach voller Spielzeit</option>
+                    <option value="lead40">Bei Führung nach 40 Minuten</option>
+                    <option value="tied40">Bei Unentschieden nach 40 Minuten</option>
+                    <option value="trail40">Bei Rückstand nach 40 Minuten</option>
+                    <option value="lead20">Bei Führung nach 20 Minuten</option>
+                    <option value="tied20">Bei Unentschieden nach 20 Minuten</option>
+                    <option value="trail20">Bei Rückstand nach 20 Minuten</option>
+                    <option value="scored_first">Nach 1:0-Führung</option>
+                    <option value="trailed_first">Nach 0:1-Rückstand</option>
+                    <option value="one_goal">Ein Tor Unterschied</option>
+                    <option value="two_goal">Zwei Tore Unterschied</option>
+                    <option value="three_goal">Drei Tore Unterschied</option>
+                    <option value="four_goal">Vier und mehr Tore Unterschied</option>
+                    <option disabled>-----------</option>
+                    <option value="max_lead_1">Spiele mit einem Tor Führung</option>
+                    <option value="max_lead_2">Spiele mit zwei Toren Führung</option>
+                    <option value="max_lead_gt_2">Spiele mit mehr als zwei Toren Führung</option>
+                    <option value="max_deficit_1">Spiele mit einem Tor Rückstand</option>
+                    <option value="max_deficit_2">Spiele mit zwei Toren Rückstand</option>
+                    <option value="max_deficit_gt_2">Spiele mit mehr als zwei Toren Rückstand</option>
+                    <option disabled>-----------</option>
+                    <option value="rest_0">Spiele ohne einen Tag Pause</option>
+                    <option value="rest_1">Spiele nach einem Tag Pause</option>
+                    <option value="rest_2">Spiele nach zwei Tagen Pause</option>
+                    <option value="rest_3">Spiele nach drei oder mehr Tagen Pause</option>
+                    <option value="b2b">In Back-to-Back Spielen</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row mb-2">
+            <div class="input-group col-6 col-md-2">
+                <select id="month_select" class="form-control" aria-label="Monat" data-ng-model="ctrl.month" data-ng-options="month.month as month.label for month in ctrl.months" data-ng-change="ctrl.changeFilter()">
+                    <option value="">alle Monate</option>
+                </select>
+            </div>
+            <div class="input-group col-6 col-md-4 pl-0">
+                <div class="input-group-prepend">
+                    <label class="input-group-text" for="opp_team_select">gegen:</label>
+                </div>
+                <select id="opp_team_select" class="form-control" data-ng-model="ctrl.opp_team" data-ng-options="team.abbr as team.full_name for team in ctrl.opponents" data-ng-change="ctrl.changeFilter()">
+                    <option value="">alle Teams</option>
+                </select>
+            </div>
+            <div class="input-group col-6 col-md-3 pl-md-0 mt-1 mt-md-0">
+                <div class="input-group-prepend">
+                    <label class="input-group-text" for="from_season_select">von:</label>
+                </div>
+                <select id="from_season_select" class="form-control" data-ng-model="ctrl.from_season" data-ng-options="svc.getSeasonIdentifier(season) for season in svc.range(ctrl.first_season, ctrl.to_season)" data-ng-change="ctrl.changeFilter()"></select>
+            </div>
+            <div class="input-group col-6 col-md-3 pl-0 mt-1 mt-md-0">
+                <div class="input-group-prepend">
+                    <label class="input-group-text" for="to_season_select">bis:</label>
+                </div>
+                <select id="to_season_select" class="form-control" data-ng-model="ctrl.to_season" data-ng-options="svc.getSeasonIdentifier(season) for season in svc.range(ctrl.from_season, ctrl.last_season)" data-ng-change="ctrl.changeFilter()"></select>
+            </div>
+        </div>
+        <div class="form-row mb-2">
+            <div class="col-12 col-md-4">
+                <label class="mb-0" for="only_active">
+                    <input type="checkbox" id="only_active" data-ng-model="ctrl.only_active" data-ng-change="ctrl.changeFilter()">
+                    Nur aktuelle Teams anzeigen
+                </label>
+            </div>
+            <div class="col-12 col-md-4">
+                <label class="mb-0" for="single_seasons">
+                    <input type="checkbox" id="single_seasons" data-ng-model="ctrl.single_seasons" data-ng-change="ctrl.changeFilter()">
+                    Einzelne Saisons anzeigen
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <table id="all_time_standings" class="table table-responsive-md table-striped table-bordered table-hover table-sm small shadow mb-2" data-ng-if="ctrl.stats_cols && ctrl.standings.length">
+        <thead table-header stats-cols="ctrl.stats_cols" ctrl="ctrl" class="thead-light text-nowrap"></thead>
+        <tbody>
+            <tr data-ng-repeat="stat in ctrl.standings | orderBy:ctrl.sortConfig.sortCriteria:ctrl.sortConfig.sortDescending track by stat.key">
+                <td class="text-right">{{ $index + 1 }}</td>
+                <td class="text-nowrap">
+                    <a data-ng-if="stat.active" href="#!/team_profile/{{ ctrl.current_season }}/{{ stat.team }}"><b>{{ stat.label }}</b></a>
+                    <span data-ng-if="!stat.active">{{ stat.label }}</span>
+                    <i data-ng-if="ctrl.single_seasons && stat.championships" class="fas fa-trophy" title="Deutscher Meister" aria-hidden="true"></i>
+                </td>
+                <td class="text-right">{{ ctrl.single_seasons ? svc.getSeasonIdentifier(stat.season) : stat.seasons }}</td>
+                <td class="text-center" data-ng-if="!ctrl.single_seasons">{{ stat.championships || '' }}</td>
+                <td class="text-right">{{ stat.games_played }}</td>
+                <td class="text-right">{{ stat.w }}</td>
+                <td class="text-right">{{ stat.rw }}</td>
+                <td class="text-right">{{ stat.ow }}</td>
+                <td class="text-right">{{ stat.sw }}</td>
+                <td class="text-right">{{ stat.t }}</td>
+                <td class="text-right">{{ stat.l }}</td>
+                <td class="text-right">{{ stat.rl }}</td>
+                <td class="text-right">{{ stat.ol }}</td>
+                <td class="text-right">{{ stat.sl }}</td>
+                <td class="text-right">{{ stat.points }}</td>
+                <td class="text-right text-nowrap">{{ stat.pt_pctg.toFixed(1) }} %</td>
+                <td class="text-right">{{ stat.score }}</td>
+                <td class="text-right">{{ stat.opp_score }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="alert alert-warning" data-ng-if="ctrl.standings && !ctrl.standings.length">
+        Keine Daten für diese Auswahl vorhanden.
+    </div>
+
+    <div class="small" data-ng-if="ctrl.standings.length">
+        <p class="mb-1">Aktuelle DEL-Teams sind <b>fett</b> dargestellt. Meister-, Qualifikations- und Abstiegsrunden zählen zur Hauptrunde, Playoff-Qualifikation und Playdowns zu den Playoffs.</p>
+        <p class="mb-1"><i class="fas fa-trophy" aria-hidden="true"></i> Meisterschaften im gewählten Saisonzeitraum, unabhängig von den übrigen Filtern. Bei Auswahl eines Gegners werden sie nicht gezählt.</p>
+        <p class="mb-1">Punkte nach der jeweils gültigen Regel, auch in den Playoffs: bis 1997/98 zwei Punkte für einen Sieg, einer für ein Unentschieden oder eine Niederlage nach Verlängerung oder Penaltyschießen, seit 1998/99 drei Punkte für einen Sieg nach regulärer Spielzeit.</p>
+        <p>Am grünen Tisch entschiedene Spiele zählen mit ihrer Wertung, aber nicht bei Auswahl einer Spielsituation. Für 17 nicht ausgetragene Spiele der Maddogs München (1994/95) erhielt nur der Gegner einen Punkt, sie zählen weder als Sieg noch als Niederlage. Die annullierten Spiele der Kaufbeurer Adler (1997/98) fehlen.</p>
+    </div>
+
+    <div class="alert alert-info main-bg my-3 shadow">
+        <span data-ng-click="toggle=!toggle"><b>Abkürzungsverzeichnis&#32;&#32;<span ng-show="toggle" class="fa fa-minus"></span><span ng-show="!toggle" class="fa fa-plus"></span></b></span>
+        <dl data-ng-show="toggle" class="row mx-2">
+            <dt class="col-md-2 text-right" data-ng-repeat-start="term in ctrl.stats_cols | filter:{expl_de: '!!'}">{{ term.col_header }}</dt>
+            <dd class="col-md-10" data-ng-repeat-end><i>{{ term.expl_en }}:</i> {{ term.expl_de }}</dd>
+        </dl>
+    </div>
+</div>
